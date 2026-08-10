@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bộ Công Cụ Lập Thực Đơn Cá Thể Hóa — Bệnh Thận Mạn</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+const FOOD_DB_RAW = [{"group":"Tinh bột","name":"Gạo nếp máy","kcal":346,"protein":8.4,"lipid":1.6,"glucid":74.9,"fiber":0.5,"phospho":130,"kali":282,"natri":3},{"group":"Tinh bột","name":"Gạo tẻ máy","kcal":344,"protein":7.9,"lipid":1,"glucid":75.9,"fiber":0.4,"phospho":104,"kali":241,"natri":5},{"group":"Tinh bột","name":"Gạo lứt","kcal":345,"protein":7.5,"lipid":2.7,"glucid":72.8,"fiber":3.4,"phospho":246,"kali":202,"natri":5},{"group":"Tinh bột","name":"Bánh mỳ","kcal":249,"protein":7.9,"lipid":0.8,"glucid":52.6,"fiber":0.2,"phospho":164,"kali":null,"natri":null},{"group":"Tinh bột","name":"Bánh phở","kcal":143,"protein":3.2,"lipid":0.4,"glucid":31.7,"fiber":0,"phospho":64,"kali":15,"natri":3},{"group":"Tinh bột","name":"Yến mạch","kcal":389,"protein":17,"lipid":7,"glucid":66,"fiber":11,"phospho":null,"kali":429,"natri":2},{"group":"Tinh bột","name":"Bún","kcal":110,"protein":1.7,"lipid":0,"glucid":25.7,"fiber":0.5,"phospho":32,"kali":null,"natri":null},{"group":"Tinh bột","name":"Mì gạo lứt","kcal":348,"protein":3.3,"lipid":0.58,"glucid":82.5,"fiber":3.4,"phospho":null,"kali":null,"natri":null},{"group":"Tinh bột","name":"Cốm","kcal":297,"protein":6.1,"lipid":0.8,"glucid":66.3,"fiber":0.6,"phospho":143,"kali":null,"natri":null},{"group":"Tinh bột","name":"Mỳ sợi","kcal":349,"protein":11,"lipid":0.9,"glucid":74.2,"fiber":0.3,"phospho":97,"kali":null,"natri":null},{"group":"Tinh bột","name":"Ngô nếp luộc","kcal":167,"protein":3.9,"lipid":2.2,"glucid":32.9,"fiber":1.2,"phospho":146,"kali":null,"natri":null},{"group":"Tinh bột","name":"Củ sắn","kcal":152,"protein":1.1,"lipid":0.2,"glucid":36.4,"fiber":1.5,"phospho":30,"kali":394,"natri":2},{"group":"Tinh bột","name":"Khoai sọ","kcal":114,"protein":1.8,"lipid":0.1,"glucid":26.5,"fiber":1.2,"phospho":75,"kali":448,"natri":10},{"group":"Tinh bột","name":"Khoai tây","kcal":93,"protein":2,"lipid":0.1,"glucid":20.9,"fiber":1,"phospho":50,"kali":396,"natri":7},{"group":"Tinh bột","name":"Miến dong","kcal":332,"protein":0.6,"lipid":1.1,"glucid":82.2,"fiber":1.5,"phospho":120,"kali":null,"natri":null},{"group":"Tinh bột","name":"Bột sắn dây","kcal":340,"protein":0.7,"lipid":null,"glucid":84.3,"fiber":0.8,"phospho":20,"kali":null,"natri":null},{"group":"Đạm","name":"Bã đậu nành","kcal":111,"protein":6.1,"lipid":3.6,"glucid":13.8,"fiber":11.5,"phospho":null,"kali":null,"natri":null},{"group":"Đạm","name":"đậu xanh (đậu tắt)","kcal":328,"protein":23.4,"lipid":2.4,"glucid":53.1,"fiber":4.7,"phospho":377,"kali":1132,"natri":6},{"group":"Hạt","name":"hạt lạc","kcal":573,"protein":27.5,"lipid":44.5,"glucid":15.5,"fiber":2.5,"phospho":420,"kali":421,"natri":4},{"group":"Đạm","name":"Đậu phụ","kcal":95,"protein":10.9,"lipid":5.4,"glucid":0.7,"fiber":0.4,"phospho":85,"kali":121,"natri":7},{"group":"Hạt","name":"hạt điều","kcal":583,"protein":18.3,"lipid":49.3,"glucid":16.4,"fiber":0.7,"phospho":411,"kali":null,"natri":null},{"group":"Rau củ","name":"Bầu","kcal":14,"protein":0.6,"lipid":0,"glucid":2.9,"fiber":1,"phospho":25,"kali":150,"natri":2},{"group":"Rau củ","name":"Bí xanh","kcal":12,"protein":0.6,"lipid":0,"glucid":2.4,"fiber":1,"phospho":23,"kali":150,"natri":13},{"group":"Rau củ","name":"Bí ngô","kcal":27,"protein":0.3,"lipid":0.1,"glucid":6.1,"fiber":0.7,"phospho":16,"kali":349,"natri":8},{"group":"Rau củ","name":"Cà chua","kcal":20,"protein":0.6,"lipid":0.2,"glucid":4,"fiber":0.8,"phospho":26,"kali":275,"natri":12},{"group":"Rau củ","name":"Cà rốt","kcal":39,"protein":1.5,"lipid":0.2,"glucid":7.8,"fiber":1.2,"phospho":39,"kali":266,"natri":52},{"group":"Rau củ","name":"Cải bắp","kcal":29,"protein":1.8,"lipid":0.1,"glucid":5.3,"fiber":1.6,"phospho":31,"kali":190,"natri":28},{"group":"Rau củ","name":"Cải cúc","kcal":14,"protein":1.6,"lipid":null,"glucid":1.9,"fiber":2,"phospho":38,"kali":219,"natri":33},{"group":"Rau củ","name":"Cải xanh","kcal":16,"protein":1.7,"lipid":0.2,"glucid":1.9,"fiber":1.8,"phospho":14,"kali":211,"natri":29},{"group":"Rau củ","name":"Củ cải trắng","kcal":21,"protein":1.5,"lipid":0.1,"glucid":3.6,"fiber":1.5,"phospho":41,"kali":242,"natri":10},{"group":"Rau củ","name":"Củ đậu","kcal":28,"protein":1,"lipid":null,"glucid":6,"fiber":0.7,"phospho":16,"kali":null,"natri":null},{"group":"Rau củ","name":"Dưa chuột","kcal":16,"protein":0.8,"lipid":0.1,"glucid":2.9,"fiber":0.7,"phospho":27,"kali":169,"natri":13},{"group":"Rau củ","name":"Dưa Gang","kcal":11,"protein":0.8,"lipid":0,"glucid":2,"fiber":0.7,"phospho":37,"kali":null,"natri":null},{"group":"Rau củ","name":"Đậu Đũa","kcal":59,"protein":6,"lipid":0.4,"glucid":7.9,"fiber":2,"phospho":16,"kali":194,"natri":5},{"group":"Rau củ","name":"Đậu hà lan","kcal":72,"protein":6.5,"lipid":0.4,"glucid":10.6,"fiber":1,"phospho":43,"kali":244,"natri":5},{"group":"Rau củ","name":"Giá đỗ tương","kcal":79,"protein":7.7,"lipid":1.8,"glucid":8,"fiber":0.7,"phospho":58,"kali":484,"natri":14},{"group":"Rau củ","name":"Hành tây","kcal":41,"protein":1.8,"lipid":0.1,"glucid":8.2,"fiber":1.1,"phospho":58,"kali":221,"natri":8},{"group":"Rau củ","name":"Hạt sen khô","kcal":334,"protein":20,"lipid":2.4,"glucid":58,"fiber":2.2,"phospho":285,"kali":1368,"natri":5},{"group":"Rau củ","name":"Khế","kcal":16,"protein":0.6,"lipid":0.3,"glucid":2.8,"fiber":2.6,"phospho":8,"kali":133,"natri":2},{"group":"Rau củ","name":"Măng tre","kcal":15,"protein":1.7,"lipid":0.3,"glucid":1.4,"fiber":4.1,"phospho":58,"kali":533,"natri":4},{"group":"Rau củ","name":"Mướp","kcal":17,"protein":0.9,"lipid":0.2,"glucid":2.8,"fiber":0.5,"phospho":45,"kali":139,"natri":3},{"group":"Rau củ","name":"Mướp đắng","kcal":16,"protein":0.9,"lipid":0.2,"glucid":2.8,"fiber":1.1,"phospho":29,"kali":296,"natri":5},{"group":"Rau củ","name":"Rau bí","kcal":18,"protein":2.7,"lipid":null,"glucid":1.7,"fiber":1.7,"phospho":26,"kali":390,"natri":17},{"group":"Rau củ","name":"Rau giền đỏ","kcal":41,"protein":3.3,"lipid":0.3,"glucid":6.2,"fiber":1.6,"phospho":123,"kali":476,"natri":56},{"group":"Rau củ","name":"Rau khoai lang","kcal":23,"protein":2.6,"lipid":0.3,"glucid":2.5,"fiber":1.4,"phospho":54,"kali":498,"natri":19},{"group":"Rau củ","name":"Rau mồng tơi","kcal":14,"protein":2,"lipid":0,"glucid":1.4,"fiber":2.5,"phospho":34,"kali":391,"natri":38},{"group":"Rau củ","name":"Rau muống","kcal":25,"protein":3.2,"lipid":0.4,"glucid":2.1,"fiber":1,"phospho":37,"kali":331,"natri":37},{"group":"Rau củ","name":"Rau ngót","kcal":35,"protein":5.3,"lipid":0,"glucid":3.4,"fiber":2.5,"phospho":65,"kali":457,"natri":25},{"group":"Rau củ","name":"Su hào","kcal":37,"protein":2.8,"lipid":0.1,"glucid":6.2,"fiber":1.7,"phospho":50,"kali":321,"natri":53},{"group":"Rau củ","name":"Su su","kcal":19,"protein":0.8,"lipid":0.1,"glucid":3.6,"fiber":1,"phospho":14,"kali":125,"natri":2},{"group":"Rau củ","name":"Súp lơ xanh","kcal":26,"protein":3,"lipid":0.3,"glucid":2.9,"fiber":3.2,"phospho":62,"kali":300,"natri":23},{"group":"Rau củ","name":"Mộc nhĩ","kcal":304,"protein":10.6,"lipid":0.2,"glucid":65,"fiber":7,"phospho":201,"kali":708,"natri":70},{"group":"Rau củ","name":"Nấm hương khô","kcal":274,"protein":36,"lipid":4,"glucid":23.5,"fiber":17,"phospho":606,"kali":null,"natri":null},{"group":"Rau củ","name":"Nấm rơm","kcal":57,"protein":3.6,"lipid":3.2,"glucid":3.4,"fiber":1.1,"phospho":80,"kali":null,"natri":null},{"group":"Trái cây","name":"Bưởi","kcal":30,"protein":0.2,"lipid":0,"glucid":7.3,"fiber":0.7,"phospho":18,"kali":159,"natri":3},{"group":"Trái cây","name":"Cam","kcal":38,"protein":0.9,"lipid":0,"glucid":8.4,"fiber":1.4,"phospho":23,"kali":108,"natri":4},{"group":"Trái cây","name":"Chôm chôm","kcal":72,"protein":1.5,"lipid":0,"glucid":16.4,"fiber":1.3,"phospho":15,"kali":null,"natri":null},{"group":"Trái cây","name":"Chuối tây","kcal":56,"protein":0.9,"lipid":0.3,"glucid":15,"fiber":0,"phospho":25,"kali":286,"natri":17},{"group":"Trái cây","name":"Chuối tiêu","kcal":97,"protein":1.5,"lipid":0.2,"glucid":22.2,"fiber":0.8,"phospho":28,"kali":329,"natri":19},{"group":"Trái cây","name":"Dâu tây","kcal":43,"protein":1.8,"lipid":0.4,"glucid":8.1,"fiber":4,"phospho":23,"kali":292,"natri":37},{"group":"Trái cây","name":"Đu đủ chín","kcal":36,"protein":1,"lipid":0,"glucid":7.7,"fiber":0.6,"phospho":32,"kali":null,"natri":4},{"group":"Trái cây","name":"Dưa lê","kcal":18,"protein":0.4,"lipid":0,"glucid":4.2,"fiber":0.5,"phospho":21,"kali":null,"natri":null},{"group":"Trái cây","name":"Dứa","kcal":29,"protein":0.8,"lipid":0,"glucid":6.5,"fiber":0.8,"phospho":17,"kali":157,"natri":24},{"group":"Trái cây","name":"Đào","kcal":31,"protein":0.9,"lipid":0.2,"glucid":6.3,"fiber":1.5,"phospho":34,"kali":190,"natri":0},{"group":"Trái cây","name":"Dưa hấu","kcal":16,"protein":1.2,"lipid":0.2,"glucid":2.3,"fiber":0.5,"phospho":13,"kali":187,"natri":5},{"group":"Trái cây","name":"Gioi","kcal":16,"protein":0.4,"lipid":0,"glucid":3.5,"fiber":2.9,"phospho":6,"kali":123,"natri":0},{"group":"Trái cây","name":"Lê","kcal":45,"protein":0.7,"lipid":0.2,"glucid":10.2,"fiber":0.6,"phospho":16,"kali":88,"natri":5},{"group":"Trái cây","name":"Lựu","kcal":70,"protein":0.6,"lipid":0,"glucid":16.5,"fiber":2.5,"phospho":23,"kali":259,"natri":3},{"group":"Trái cây","name":"Măng cụt","kcal":null,"protein":null,"lipid":null,"glucid":null,"fiber":null,"phospho":null,"kali":null,"natri":null},{"group":"Trái cây","name":"Mít dai","kcal":50,"protein":0.6,"lipid":0.3,"glucid":11.1,"fiber":1.2,"phospho":28,"kali":368,"natri":3},{"group":"Trái cây","name":"Na","kcal":66,"protein":1.6,"lipid":0.3,"glucid":14.2,"fiber":0.8,"phospho":45,"kali":260,"natri":22},{"group":"Trái cây","name":"Nhãn","kcal":48,"protein":0.9,"lipid":0.1,"glucid":10.9,"fiber":1,"phospho":12,"kali":257,"natri":26},{"group":"Trái cây","name":"Nho ngọt","kcal":68,"protein":0.4,"lipid":0.2,"glucid":16.3,"fiber":0.6,"phospho":22,"kali":191,"natri":2},{"group":"Trái cây","name":"Ổi","kcal":38,"protein":0.6,"lipid":1,"glucid":6.8,"fiber":6,"phospho":16,"kali":291,"natri":4},{"group":"Trái cây","name":"Quả bơ vỏ xanh","kcal":101,"protein":1.9,"lipid":9.4,"glucid":2.3,"fiber":0.5,"phospho":85,"kali":351,"natri":2},{"group":"Trái cây","name":"Thanh long","kcal":40,"protein":1.3,"lipid":0,"glucid":8.7,"fiber":1.8,"phospho":11,"kali":null,"natri":null},{"group":"Trái cây","name":"Quýt","kcal":38,"protein":0.8,"lipid":0,"glucid":8.6,"fiber":0.6,"phospho":17,"kali":111,"natri":4},{"group":"Trái cây","name":"Sầu riêng","kcal":132,"protein":2.5,"lipid":1.6,"glucid":28.3,"fiber":1.4,"phospho":63,"kali":601,"natri":1},{"group":"Trái cây","name":"Táo ta","kcal":37,"protein":0.8,"lipid":0,"glucid":8.5,"fiber":0.7,"phospho":25,"kali":250,"natri":3},{"group":"Trái cây","name":"Táo tây","kcal":48,"protein":0.5,"lipid":0,"glucid":11.3,"fiber":0.6,"phospho":13,"kali":102,"natri":15},{"group":"Trái cây","name":"Vải","kcal":45,"protein":0.7,"lipid":0,"glucid":10,"fiber":1.1,"phospho":34,"kali":171,"natri":1},{"group":"Trái cây","name":"Xoài chín","kcal":62,"protein":0.6,"lipid":0.3,"glucid":14.1,"fiber":1.8,"phospho":13,"kali":114,"natri":2},{"group":"Trái cây","name":"kiwi","kcal":56,"protein":1.1,"lipid":0.5,"glucid":11.7,"fiber":3,"phospho":34,"kali":312,"natri":3},{"group":"Dầu/Chất béo","name":"Bơ","kcal":756,"protein":0.5,"lipid":83.5,"glucid":0.5,"fiber":0,"phospho":12,"kali":24,"natri":11},{"group":"Dầu/Chất béo","name":"Dầu dừa","kcal":900,"protein":0,"lipid":100,"glucid":0,"fiber":0,"phospho":null,"kali":null,"natri":null},{"group":"Dầu/Chất béo","name":"Dầu Oliu","kcal":900,"protein":0,"lipid":100,"glucid":0,"fiber":0,"phospho":null,"kali":1,"natri":2},{"group":"Đạm","name":"Thit bê nạc","kcal":85,"protein":20,"lipid":0.5,"glucid":0,"fiber":0,"phospho":176,"kali":348,"natri":80},{"group":"Đạm","name":"Thịt bò loại I","kcal":118,"protein":21,"lipid":3.8,"glucid":0,"fiber":0,"phospho":226,"kali":378,"natri":83},{"group":"Đạm","name":"Thịt gà ta","kcal":199,"protein":20.3,"lipid":13.1,"glucid":0,"fiber":0,"phospho":200,"kali":189,"natri":70},{"group":"Đạm","name":"Thịt lợn nạc","kcal":139,"protein":19,"lipid":7,"glucid":0,"fiber":0,"phospho":190,"kali":341,"natri":76},{"group":"Đạm","name":"Thịt lợn nửa nạc ,nửa mỡ","kcal":260,"protein":16.5,"lipid":21.5,"glucid":0,"fiber":0,"phospho":178,"kali":285,"natri":55},{"group":"Đạm","name":"Thịt vịt","kcal":267,"protein":17.8,"lipid":21.8,"glucid":0,"fiber":0,"phospho":145,"kali":209,"natri":63},{"group":"Đạm","name":"Cá chép","kcal":96,"protein":16,"lipid":3.6,"glucid":0,"fiber":0,"phospho":184,"kali":397,"natri":49},{"group":"Đạm","name":"Cá hồi","kcal":136,"protein":22,"lipid":5.3,"glucid":0,"fiber":0,"phospho":230,"kali":423,"natri":46},{"group":"Đạm","name":"Cá ngừ","kcal":87,"protein":21,"lipid":0.3,"glucid":0,"fiber":0,"phospho":206,"kali":518,"natri":78},{"group":"Đạm","name":"Cá thu","kcal":166,"protein":18.2,"lipid":10.3,"glucid":0,"fiber":0,"phospho":90,"kali":486,"natri":110},{"group":"Đạm","name":"Cá trạch","kcal":110,"protein":20.4,"lipid":3.2,"glucid":0,"fiber":0,"phospho":231,"kali":null,"natri":null},{"group":"Đạm","name":"Cua biển","kcal":103,"protein":17.5,"lipid":0.6,"glucid":7,"fiber":0,"phospho":191,"kali":322,"natri":316},{"group":"Đạm","name":"Cua đồng","kcal":87,"protein":12.3,"lipid":3.3,"glucid":2,"fiber":0,"phospho":171,"kali":266,"natri":453},{"group":"Đạm","name":"Lươn","kcal":180,"protein":18.4,"lipid":11.7,"glucid":0.2,"fiber":0,"phospho":164,"kali":272,"natri":51},{"group":"Đạm","name":"Mực tươi","kcal":73,"protein":16.3,"lipid":0.9,"glucid":0,"fiber":0,"phospho":150,"kali":273,"natri":44},{"group":"Đạm","name":"Hến","kcal":45,"protein":4.5,"lipid":0.7,"glucid":5.1,"fiber":0,"phospho":86,"kali":null,"natri":null},{"group":"Đạm","name":"Tôm đồng","kcal":90,"protein":18.4,"lipid":1.8,"glucid":0,"fiber":0,"phospho":150,"kali":316,"natri":418},{"group":"Đạm","name":"Tôm biển","kcal":82,"protein":17.6,"lipid":0.9,"glucid":0.9,"fiber":0,"phospho":184,"kali":185,"natri":148},{"group":"Trứng","name":"Trứng gà","kcal":166,"protein":14.8,"lipid":11.6,"glucid":0.5,"fiber":0,"phospho":210,"kali":176,"natri":158},{"group":"Trứng","name":"Lòng đỏ trứng gà","kcal":327,"protein":13.6,"lipid":29.8,"glucid":1,"fiber":0,"phospho":532,"kali":169,"natri":108},{"group":"Trứng","name":"Lòng trắng trứng gà","kcal":46,"protein":10.3,"lipid":0.1,"glucid":1,"fiber":0,"phospho":16,"kali":172,"natri":215},{"group":"Trứng","name":"Trứng vịt","kcal":184,"protein":13,"lipid":14.2,"glucid":1,"fiber":0,"phospho":210,"kali":258,"natri":191},{"group":"Trứng","name":"Lòng trắng trứng vịt","kcal":47,"protein":10.7,"lipid":0.1,"glucid":0.8,"fiber":0,"phospho":8,"kali":null,"natri":null},{"group":"Trứng","name":"Lòng đỏ trứng vịt","kcal":368,"protein":13.6,"lipid":32.3,"glucid":4.8,"fiber":0,"phospho":328,"kali":null,"natri":null},{"group":"Trứng","name":"Trứng chim cút","kcal":154,"protein":13.1,"lipid":11,"glucid":0.4,"fiber":0,"phospho":226,"kali":132,"natri":141},{"group":"Sữa","name":"Sữa bò tươi","kcal":74,"protein":3.9,"lipid":4.4,"glucid":4.8,"fiber":0,"phospho":95,"kali":143,"natri":380},{"group":"Sữa","name":"Sũa chua vớt béo","kcal":103,"protein":3.5,"lipid":0,"glucid":22.3,"fiber":1.2,"phospho":109,"kali":339,"natri":135},{"group":"Sữa","name":"Sữa bột toàn phần","kcal":494,"protein":27,"lipid":26,"glucid":38,"fiber":0,"phospho":790,"kali":1330,"natri":371},{"group":"Sữa","name":"Ensure(ml)","kcal":100,"protein":3.6,"lipid":3.6,"glucid":14,"fiber":null,"phospho":83,"kali":157,"natri":84},{"group":"Sữa","name":"Glucerna(g)","kcal":433,"protein":19.51,"lipid":15.9,"glucid":41.15,"fiber":4.09,"phospho":null,"kali":null,"natri":null},{"group":"Sữa","name":"Sữa TH true milk (ml)","kcal":61,"protein":3,"lipid":3.3,"glucid":4.9,"fiber":null,"phospho":null,"kali":null,"natri":null},{"group":"Sữa","name":"Sữa Fami (ml)","kcal":54.6,"protein":1.9,"lipid":1.1,"glucid":9.2,"fiber":null,"phospho":null,"kali":null,"natri":null},{"group":"Sữa","name":"Mật ong","kcal":327,"protein":0.4,"lipid":0,"glucid":81.3,"fiber":0,"phospho":16,"kali":52,"natri":4}];
+</script>
+<script>
+
+
+function app() {
+  return {
+    // ---------- static reference data ----------
+    FOOD_DB: FOOD_DB_RAW,
+    GROUPS: ['Đạm', 'Tinh bột', 'Rau củ', 'Trái cây', 'Sữa', 'Trứng', 'Hạt', 'Dầu/Chất béo'],
+    GROUP_META: {
+      'Đạm': { short: 'Đạm', icon: '🍖', color: 'rose' },
+      'Tinh bột': { short: 'Tinh bột', icon: '🍚', color: 'yellow' },
+      'Rau củ': { short: 'Rau củ', icon: '🥦', color: 'emerald' },
+      'Trái cây': { short: 'Trái cây', icon: '🍎', color: 'amber' },
+      'Sữa': { short: 'Sữa', icon: '🥛', color: 'sky' },
+      'Trứng': { short: 'Trứng', icon: '🥚', color: 'orange' },
+      'Hạt': { short: 'Hạt', icon: '🥜', color: 'stone' },
+      'Dầu/Chất béo': { short: 'Dầu ăn', icon: '🫒', color: 'lime' },
+    },
+    WEIGHT_CAPS: {
+      'Đạm': { min: 30, max: 200 },
+      'Tinh bột': { min: 30, max: 200 },
+      'Rau củ': { min: 30, max: 250 },
+      'Trái cây': { min: 50, max: 300 },
+      'Sữa': { min: 30, max: 300 },
+      'Trứng': { min: 30, max: 120 },
+      'Hạt': { min: 10, max: 20 },
+      'Dầu/Chất béo': { min: 0, max: 20 },
+    },
+    // a few starches aren't eaten as a big solid portion (a drink powder, a
+    // porridge topping) — cap those tighter than the group default
+    FOOD_WEIGHT_CAPS: {
+      'Bột sắn dây': { min: 10, max: 30 },
+      'Miến dong': { min: 30, max: 120 },
+      'Yến mạch': { min: 20, max: 60 },
+      'Bánh mỳ': { min: 25, max: 150 },
+      'Khoai sọ': { min: 50, max: 150 },
+      // dầu ô liu: theo skill mỗi lần thêm chỉ nên 5-20g, làm tròn bội số 5g
+      'Dầu Oliu': { min: 0, max: 20 },
+      // các món có khẩu phần chuẩn (200ml sữa, 1 quả trứng, 1 hộp sữa chua)
+      // được "khoá" đúng bằng khẩu phần đó — không để các bước cân bằng
+      // đạm/năng lượng/chất xơ sau này kéo dãn thành số gam lẻ bất thường.
+      // Cần thêm thì thêm nguyên 1 khẩu phần khác (qua "Thêm món"), không
+      // phải nới rộng khẩu phần hiện có.
+      'Sữa bò tươi': { min: 200, max: 200 },
+      'Trứng gà': { min: 50, max: 50 },
+      'Sũa chua vớt béo': { min: 100, max: 100 },
+    },
+    // standard household serving sizes — used whenever these specific foods
+    // are picked automatically, so portions read like real servings rather
+    // than an arbitrary gram figure
+    DEFAULT_SERVING: {
+      'Trứng gà': 50,       // ~1 quả (quy ước SKILL.md mục 6)
+      'Sữa bò tươi': 200,    // 1 hộp/cốc sữa tươi không đường
+      'Sũa chua vớt béo': 100, // 1 hộp sữa chua
+      'Bánh mỳ': 25,         // 1 lát
+    },
+    // sensible everyday defaults so generation doesn't randomly surface an
+    // unusual egg/milk product when a plain one will do
+    DEFAULT_FOOD: { 'Trứng': 'Trứng gà', 'Sữa': 'Sữa bò tươi' },
+    // bữa phụ (snack) tinh bột nhẹ: khoai sọ (bảng mới không có khoai lang)
+    SNACK_STARCH_NAMES: ['Khoai sọ'],
+    // bữa trưa/tối ưu tiên cơm; bữa sáng linh hoạt bún/miến/phở/khoai sọ
+    STARCH_POOL_BY_MEAL: {
+      'Sáng': ['Bún', 'Miến dong', 'Bánh phở', 'Khoai sọ'],
+      'Trưa': ['Gạo tẻ máy', 'Gạo lứt'],
+      'Tối': ['Gạo tẻ máy', 'Gạo lứt'],
+    },
+    // quy đổi gạo sống -> cơm chín (SKILL.md mục 6): gạo trắng 1:2, gạo lứt đặc hơn
+    RICE_TO_COOKED_RATIO: { 'Gạo tẻ máy': 2.0, 'Gạo lứt': 150 / 70 },
+    RICE_BOWL_NAMES: [
+      { label: 'Nửa bát', cooked: 90 },
+      { label: 'Lưng bát', cooked: 120 },
+      { label: '1 bát (miệng, chuẩn)', cooked: 150 },
+      { label: 'Bát cơm ngọn (đầy có ngọn)', cooked: 180 },
+    ],
+    // shellfish/mollusks/duck that are unusual for a Vietnamese breakfast
+    BREAKFAST_PROTEIN_EXCLUDE: ['Hến', 'Cua đồng', 'Mực tươi', 'Thịt vịt'],
+    // nguyên liệu quen thuộc, dùng làm trụ cột khi random chọn đạm
+    CORE_PROTEIN_NAMES: ['Thịt bò loại I', 'Thịt lợn nạc', 'Thịt gà ta', 'Tôm đồng', 'Tôm biển', 'Cá hồi', 'Cá chép'],
+    // các cặp rau/củ thường được kết hợp nấu cùng nhau trong bữa cơm Việt
+    VEG_PAIRS: {
+      'Cà rốt': ['Su hào', 'Khoai tây', 'Súp lơ xanh', 'Cải bắp', 'Su su'],
+      'Su hào': ['Cà rốt'],
+      'Khoai tây': ['Cà rốt'],
+      'Súp lơ xanh': ['Cà rốt'],
+      'Cải bắp': ['Cà rốt'],
+      'Su su': ['Cà rốt'],
+      'Mướp': ['Rau mồng tơi'],
+      'Rau mồng tơi': ['Mướp'],
+      'Nấm rơm': ['Cải xanh'],
+      'Cải xanh': ['Nấm rơm'],
+    },
+    // hoa quả GI thấp/phổ biến, xếp theo Kali tăng dần trong số có đủ dữ liệu
+    // (SKILL.md mục 6b) — ưu tiên khi random trái cây; Táo tây có GI xác nhận
+    // 53, ưu tiên hàng đầu khi bệnh nhân có đái tháo đường.
+    PRIORITY_FRUITS: ['Táo tây', 'Xoài chín', 'Bưởi', 'Ổi', 'Chuối tây', 'Cam', 'Dưa hấu', 'Chuối tiêu', 'Quả bơ vỏ xanh'],
+    LOW_GI_FRUIT: 'Táo tây', // GI 53 xác nhận — ưu tiên khi có ĐTĐ
+
+
+    // Theo protein_energy_guidelines.md (KDIGO 2024 / KDOQI 2020 / ESPEN 2021):
+    // tình trạng nặng nhất / yêu cầu đạm cao nhất chi phối mức chọn.
+    PROTEIN_BRACKETS: [
+      { key: 'g1-2-fixed', min: 1.0, max: 1.0, note: 'CKD G1-2, chưa lọc máu — mục tiêu cố định (KDIGO 2024; không phải sàn được phép trôi lên gần 1,3)' },
+      { key: 'g3-5-kdoqi', min: 0.55, max: 0.6, note: 'CKD G3-5 chưa lọc máu, ổn định, không ĐTĐ — KDOQI 2020 Grade 1A (ưu tiên khi cần làm chậm tiến triển bệnh)' },
+      { key: 'g3-5-kdigo', min: 0.8, max: 0.8, note: 'CKD G3-5 chưa lọc máu, ổn định, không ĐTĐ — KDIGO 2024 Grade 2C (ưu tiên khi khó đạt năng lượng ở mức KDOQI)' },
+      { key: 'g3-5-dm', min: 0.6, max: 0.8, note: 'CKD G3-5 chưa lọc máu, có ĐTĐ — KDOQI 2020' },
+      { key: 'g5-dialysis', min: 1.0, max: 1.2, note: 'CKD G5 đã lọc máu chu kỳ (HD) hoặc màng bụng (PD), ổn định — KDOQI 2020 (mặc định thực hành 1,2)' },
+      { key: 'krt-inpatient', min: 1.2, max: 1.4, note: 'Nội trú, lọc máu chu kỳ (KF trên KRT) — ESPEN 2021 (≥1,2 g/kg)' },
+      { key: 'aki-stable', min: 0.8, max: 1.0, note: 'AKI/AKD, không bệnh cấp/nguy kịch — ESPEN 2021' },
+      { key: 'aki-acute', min: 1.0, max: 1.3, note: 'AKI/CKD có bệnh cấp, chưa lọc máu — ESPEN 2021' },
+      { key: 'critical-hd', min: 1.3, max: 1.5, note: 'Nguy kịch, HD/PIKRT chu kỳ — ESPEN 2021' },
+      { key: 'critical-ckrt', min: 1.5, max: 1.7, note: 'Nguy kịch, CKRT/PIKRT liên tục — ESPEN 2021' },
+    ],
+    ACTIVITY_LEVELS: [
+      { key: 'sedentary', label: 'Ít vận động / nằm nhiều', value: 1.2 },
+      { key: 'light', label: 'Vận động nhẹ (đi lại sinh hoạt, văn phòng)', value: 1.3 },
+      { key: 'moderate', label: 'Vận động trung bình', value: 1.45 },
+      { key: 'active', label: 'Vận động nhiều / lao động chân tay', value: 1.6 },
+    ],
+    DURATIONS: [
+      { value: 1, label: '1 Ngày' },
+      { value: 3, label: '3 Ngày' },
+      { value: 7, label: '7 Ngày (1 Tuần)' },
+      { value: 14, label: '14 Ngày (2 Tuần)' },
+      { value: 21, label: '21 Ngày (3 Tuần)' },
+      { value: 30, label: '30 Ngày (1 Tháng)' },
+    ],
+
+    // ---------- reactive state ----------
+    patient: {
+      name: '',
+      department: 'KHOA DINH DƯỠNG & TIẾT CHẾ',
+      hospital: '',
+      sex: 'nam',
+      age: 50,
+      height: 160,
+      weight: 60,
+      isDialysis: false, // ảnh hưởng ghi chú "dùng cân nặng khô" — không đổi công thức
+      activityLevel: 'light',
+      hasDiabetes: false,
+      proteinBracketKey: 'g3-5-kdigo',
+      proteinManual: false,
+      proteinOverrideMin: null,
+      proteinOverrideMax: null,
+      targetKcal: 1800,
+      kcalManual: false, // false = tự tính TEE theo Mifflin-St Jeor × hệ số vận động
+      lipidPct: 25, // % năng lượng từ lipid trong phần còn lại sau protein — điều chỉnh được, carb tự bù phần còn lại
+      limits: {
+        kali: { on: false, max: 2000 },
+        natri: { on: false, max: 1800 },
+        phospho: { on: false, max: 800 },
+        lipid: { on: false, max: 50 },
+      },
+    },
+    duration: 7,
+    mealPlan: { mainCount: 3, snackCount: 1 }, // bao nhiêu bữa chính / bữa phụ
+    mealRatios: {}, // { [mealName]: percent(0-100) } — set by resetMealRatios()
+    days: [],
+    selectedDayIndex: null,
+    viewMode: 'grid', // 'grid' | 'all'
+    swapOpenFor: null,
+    toast: '',
+    toastTimer: null,
+    generated: false,
+
+    // ---------- init ----------
+    init() { this.resetMealRatios(); this.syncTEEFromCalc(); },
+
+    // ---------- năng lượng: BMR (Mifflin-St Jeor) × hệ số vận động ----------
+    get bmr() {
+      const w = parseFloat(this.patient.weight) || 0;
+      const h = parseFloat(this.patient.height) || 0;
+      const a = parseFloat(this.patient.age) || 0;
+      if (!w || !h || !a) return 0;
+      const base = 10 * w + 6.25 * h - 5 * a;
+      return Math.round(this.patient.sex === 'nam' ? base + 5 : base - 161);
+    },
+    get activityFactor() {
+      const lvl = this.ACTIVITY_LEVELS.find(l => l.key === this.patient.activityLevel);
+      return lvl ? lvl.value : 1.3;
+    },
+    get autoTEE() {
+      return Math.round(this.bmr * this.activityFactor);
+    },
+    get kcalPerKg() {
+      const w = parseFloat(this.patient.weight) || 0;
+      if (!w) return 0;
+      return Math.round((this.patient.targetKcal / w) * 10) / 10;
+    },
+    syncTEEFromCalc() {
+      if (!this.patient.kcalManual && this.autoTEE > 0) this.patient.targetKcal = this.autoTEE;
+    },
+
+    // ---------- derived values ----------
+    get bracket() {
+      return this.PROTEIN_BRACKETS.find(b => b.key === this.patient.proteinBracketKey) || this.PROTEIN_BRACKETS[1];
+    },
+    get autoProteinRange() {
+      const w = parseFloat(this.patient.weight) || 0;
+      return {
+        min: Math.round(w * this.bracket.min * 10) / 10,
+        max: Math.round(w * this.bracket.max * 10) / 10,
+      };
+    },
+    get proteinRange() {
+      if (this.patient.proteinManual) {
+        return {
+          min: parseFloat(this.patient.proteinOverrideMin) || 0,
+          max: parseFloat(this.patient.proteinOverrideMax) || 0,
+        };
+      }
+      return this.autoProteinRange;
+    },
+    get targetProteinMid() {
+      const r = this.proteinRange;
+      return (r.min + r.max) / 2;
+    },
+    get eggCap() {
+      // đạm cao (mức khuyến nghị từ 1.3 g/kg trở lên) → tối đa 3 quả/ngày, còn lại 1-2 quả/ngày
+      return this.bracket.max >= 1.3 ? 3 : 2;
+    },
+    // đạm thấp (<1 g/kg/ngày) → thay cơm bằng tinh bột ít đạm hơn (miến/khoai lang)
+    get lowProteinMode() {
+      const w = parseFloat(this.patient.weight) || 1;
+      return (this.targetProteinMid / w) < 1.0;
+    },
+    get mainStarchNames() {
+      return this.lowProteinMode ? ['Miến dong', 'Khoai sọ'] : ['Gạo tẻ máy', 'Gạo lứt'];
+    },
+    // ---------- tỉ lệ P:L:G mục tiêu ----------
+    // Protein ưu tiên trước (lấy từ mục tiêu đạm hiện có) — chỉ Lipid/Carb
+    // được chỉnh tay, chỉnh 1 bên sẽ tự bù bên còn lại trong phần năng lượng
+    // còn dư sau protein.
+    get macroTargetProteinPct() {
+      if (!this.patient.targetKcal) return 0;
+      return Math.round((this.targetProteinMid * 4 / this.patient.targetKcal) * 100);
+    },
+    get macroTargetRemainingPct() {
+      return Math.max(0, 100 - this.macroTargetProteinPct);
+    },
+    get macroTargetLipidPct() {
+      return Math.min(this.patient.lipidPct, this.macroTargetRemainingPct);
+    },
+    get macroTargetCarbPct() {
+      return Math.max(0, this.macroTargetRemainingPct - this.macroTargetLipidPct);
+    },
+    syncLipidLimitFromRatio() {
+      this.patient.limits.lipid.on = true;
+      this.patient.limits.lipid.max = Math.max(0, Math.round(this.patient.targetKcal * this.macroTargetLipidPct / 100 / 9));
+    },
+    setMacroLipidPct(value) {
+      const remaining = this.macroTargetRemainingPct;
+      this.patient.lipidPct = Math.max(0, Math.min(remaining, parseFloat(value) || 0));
+      this.syncLipidLimitFromRatio();
+    },
+    setMacroCarbPct(value) {
+      const remaining = this.macroTargetRemainingPct;
+      const carb = Math.max(0, Math.min(remaining, parseFloat(value) || 0));
+      this.patient.lipidPct = Math.max(0, remaining - carb);
+      this.syncLipidLimitFromRatio();
+    },
+    // ---------- meal-plan (số bữa & phân bổ năng lượng) ----------
+    get mainMealNames() {
+      return this.mealPlan.mainCount === 2 ? ['Trưa', 'Tối'] : ['Sáng', 'Trưa', 'Tối'];
+    },
+    get snackMealNames() {
+      const n = parseInt(this.mealPlan.snackCount) || 0;
+      if (n <= 0) return [];
+      if (n === 1) return ['Phụ'];
+      return Array.from({ length: n }, (_, i) => 'Phụ ' + (i + 1));
+    },
+    get MEALS() {
+      return [...this.mainMealNames, ...this.snackMealNames];
+    },
+    computeDefaultRatios(mainNames, snackNames) {
+      const mainWeights = mainNames.length === 2 ? [4.5, 5.5] : [2.5, 3.5, 3.0];
+      const snackWeight = 1.0;
+      const total = mainWeights.reduce((a, b) => a + b, 0) + snackNames.length * snackWeight;
+      const ratios = {};
+      mainNames.forEach((name, i) => { ratios[name] = Math.round((mainWeights[i] / total) * 1000) / 10; });
+      snackNames.forEach(name => { ratios[name] = Math.round((snackWeight / total) * 1000) / 10; });
+      const keys = [...mainNames, ...snackNames];
+      const sum = keys.reduce((s, k) => s + ratios[k], 0);
+      const diff = Math.round((100 - sum) * 10) / 10;
+      if (keys.length && Math.abs(diff) >= 0.1) ratios[keys[0]] = Math.round((ratios[keys[0]] + diff) * 10) / 10;
+      return ratios;
+    },
+    resetMealRatios() {
+      this.mealRatios = this.computeDefaultRatios(this.mainMealNames, this.snackMealNames);
+    },
+    // chỉnh % 1 bữa → tự phân bổ lại phần chênh lệch cho các bữa còn lại
+    // theo đúng tỉ trọng hiện có của chúng, vẫn luôn tổng = 100%
+    setMealRatio(mealKey, newValue) {
+      const keys = this.MEALS;
+      newValue = Math.max(0, Math.min(100, parseFloat(newValue) || 0));
+      const others = keys.filter(k => k !== mealKey);
+      if (!others.length) { this.mealRatios[mealKey] = 100; return; }
+      const oldValue = this.mealRatios[mealKey] || 0;
+      const delta = newValue - oldValue;
+      const othersSum = others.reduce((s, k) => s + (this.mealRatios[k] || 0), 0);
+      if (othersSum > 0.001) {
+        others.forEach(k => {
+          const share = (this.mealRatios[k] || 0) / othersSum;
+          this.mealRatios[k] = Math.max(0, (this.mealRatios[k] || 0) - delta * share);
+        });
+      } else {
+        others.forEach(k => { this.mealRatios[k] = (100 - newValue) / others.length; });
+      }
+      this.mealRatios[mealKey] = newValue;
+      const total = keys.reduce((s, k) => s + (this.mealRatios[k] || 0), 0);
+      if (total > 0.001) {
+        keys.forEach(k => { this.mealRatios[k] = Math.round((this.mealRatios[k] / total * 100) * 10) / 10; });
+      }
+    },
+    get selectedDay() {
+      return this.selectedDayIndex !== null ? this.days[this.selectedDayIndex] : null;
+    },
+    get approvedCount() {
+      return this.days.filter(d => d.approved).length;
+    },
+
+    // ---------- helpers ----------
+    uid() { return Math.random().toString(36).slice(2, 10); },
+    getFood(group, name) { return this.FOOD_DB.find(f => f.group === group && f.name === name); },
+    capOf(group, name) {
+      if (name && this.FOOD_WEIGHT_CAPS[name]) return this.FOOD_WEIGHT_CAPS[name];
+      return this.WEIGHT_CAPS[group] || { min: 10, max: 300 };
+    },
+    // định lượng làm tròn chục (10g) để dễ cân đong; bánh mỳ làm tròn theo
+    // lát 25g; dầu ô liu làm tròn bội số 5g (SKILL.md: round_step=5 cho dầu ăn)
+    roundQty(weight, name) {
+      if (name === 'Bánh mỳ') return Math.max(25, Math.round(weight / 25) * 25);
+      if (name === 'Dầu Oliu') return Math.max(0, Math.round(weight / 5) * 5);
+      return Math.max(10, Math.round(weight / 10) * 10);
+    },
+    fmt(n, d) { if (n === null || n === undefined || isNaN(n)) return '—'; return Number(n).toFixed(d === undefined ? 0 : d); },
+
+    poolFor(group) { return this.FOOD_DB.filter(f => f.group === group); },
+    poolForMeal(group, mealName) {
+      let pool = this.poolFor(group);
+      if (group === 'Đạm' && mealName === 'Sáng') {
+        pool = pool.filter(f => !this.BREAKFAST_PROTEIN_EXCLUDE.includes(f.name));
+      }
+      return pool;
+    },
+    pickFood(arr, usedNames) {
+      const filtered = usedNames ? arr.filter(f => !usedNames.has(f.name)) : arr;
+      const pool = filtered.length ? filtered : arr;
+      if (!pool.length) return null;
+      return pool[Math.floor(Math.random() * pool.length)];
+    },
+    // generic weighted random pick
+    weightedPick(pool, weights, usedNames) {
+      if (!pool.length) return null;
+      let idxs = pool.map((f, i) => i);
+      if (usedNames) {
+        const kept = idxs.filter(i => !usedNames.has(pool[i].name));
+        if (kept.length) idxs = kept;
+      }
+      const w = idxs.map(i => Math.max(0.0001, weights[i]));
+      const total = w.reduce((a, b) => a + b, 0);
+      let r = Math.random() * total;
+      for (let k = 0; k < idxs.length; k++) { r -= w[k]; if (r <= 0) return pool[idxs[k]]; }
+      return pool[idxs[idxs.length - 1]];
+    },
+    // weighted pick that favors lower-phosphorus items — used for Tinh bột
+    // (rice/starch is a big P contributor) so days converge on energy more
+    // consistently instead of some days getting stuck on high-P picks
+    pickFoodLowP(arr, usedNames) {
+      if (!this.patient.limits.phospho.on) return this.pickFood(arr, usedNames);
+      const weights = arr.map(f => 1 / (1 + (f.phospho || 0) / 120));
+      return this.weightedPick(arr, weights, usedNames);
+    },
+    // đạm: ưu tiên nguyên liệu quen thuộc (bò/lợn/gà ta/tôm/cá hồi/cá chép),
+    // các loại khác vẫn có thể xuất hiện nhưng với xác suất thấp hơn nhiều
+    pickProteinFood(mealName, used) {
+      const pool = this.poolForMeal('Đạm', mealName);
+      if (!pool.length) return null;
+      const weights = pool.map(f => {
+        let w = this.CORE_PROTEIN_NAMES.includes(f.name) ? 6 : 1;
+        if (this.patient.limits.phospho.on) w *= 1 / (1 + (f.phospho || 0) / 150);
+        return w;
+      });
+      return this.weightedPick(pool, weights, used);
+    },
+    // trái cây: ưu tiên nhóm GI thấp/phổ biến, nhiều xơ; nếu có ĐTĐ, ưu tiên
+    // mạnh hơn nữa cho Táo tây (GI xác nhận 53 — SKILL.md mục 5)
+    pickFruitFood(used) {
+      const pool = this.poolFor('Trái cây');
+      const weights = pool.map(f => {
+        if (this.patient.hasDiabetes && f.name === this.LOW_GI_FRUIT) return 10;
+        return this.PRIORITY_FRUITS.includes(f.name) ? 5 : 1;
+      });
+      return this.weightedPick(pool, weights, used);
+    },
+    pickDefaultOrRandom(group, used) {
+      if (group === 'Trái cây') return this.pickFruitFood(used);
+      const defName = this.DEFAULT_FOOD[group];
+      if (defName) {
+        const f = this.getFood(group, defName);
+        if (f && (!used || !used.has(f.name))) return f;
+      }
+      return this.pickFood(this.poolFor(group), used);
+    },
+    getDefaultServing(food) { return this.DEFAULT_SERVING[food.name] || null; },
+    makeItem(food, weight) {
+      return { uid: this.uid(), group: food.group, name: food.name, weight: this.roundQty(weight, food.name) };
+    },
+    itemKcal(it) {
+      const f = this.getFood(it.group, it.name);
+      return f && f.kcal ? (it.weight / 100) * f.kcal : 0;
+    },
+    mealKcal(items) { return items.reduce((s, it) => s + this.itemKcal(it), 0); },
+    contribution(item, nutrient) {
+      const f = this.getFood(item.group, item.name);
+      if (!f || f[nutrient] == null) return 0;
+      return (item.weight / 100) * f[nutrient];
+    },
+    flattenItems(day) {
+      if (!day) return [];
+      const keys = day.mealKeys || this.MEALS;
+      return keys.reduce((acc, m) => acc.concat(day.meals[m] || []), []);
+    },
+
+    computeTotals(day) {
+      const totals = { kcal: 0, protein: 0, lipid: 0, glucid: 0, fiber: 0, kali: 0, natri: 0, phospho: 0 };
+      if (!day) return totals;
+      this.flattenItems(day).forEach(it => {
+        const f = this.getFood(it.group, it.name);
+        if (!f) return;
+        const factor = it.weight / 100;
+        totals.kcal += (f.kcal || 0) * factor;
+        totals.protein += (f.protein || 0) * factor;
+        totals.lipid += (f.lipid || 0) * factor;
+        totals.glucid += (f.glucid || 0) * factor;
+        totals.fiber += (f.fiber || 0) * factor;
+        totals.kali += (f.kali || 0) * factor;
+        totals.natri += (f.natri || 0) * factor;
+        totals.phospho += (f.phospho || 0) * factor;
+      });
+      return totals;
+    },
+
+    // ---------- generation engine ----------
+    // Trật tự dựng món CHUNG: Đạm trước (chốt lượng đạm) → tuỳ chọn thêm
+    // (trái cây/sữa/trứng) → hạt → rau củ → Tinh bột SAU CÙNG, vì tinh bột
+    // được định lượng theo phần năng lượng CÒN LẠI sau khi đã cộng hết các
+    // món khác — nhờ vậy tổng năng lượng bữa ăn không bị "vượt ngưỡng" do
+    // các món tuỳ chọn cộng dồn ngoài dự kiến.
+    buildMainMeal(mealName, mealKcalTarget, mealProteinTarget, sharedStarchFood) {
+      const items = [];
+      const used = new Set();
+
+      // 1) Đạm — mandatory, chốt lượng đạm cho bữa này
+      let proteinItem = null;
+      {
+        const f = this.pickProteinFood(mealName, used);
+        if (f) {
+          const w = (mealProteinTarget > 0 && f.protein) ? (mealProteinTarget / f.protein) * 100 : 60;
+          const cap = this.capOf(f.group, f.name);
+          proteinItem = this.makeItem(f, Math.min(cap.max, Math.max(cap.min, w)));
+          items.push(proteinItem); used.add(f.name);
+        }
+      }
+
+      // 2) Tuỳ chọn thêm: Trái cây / Sữa / Trứng — dựng TRƯỚC tinh bột để
+      //    tinh bột có thể bù trừ đúng phần năng lượng còn lại. Khi mục tiêu
+      //    đạm thấp, chỉ thêm trái cây (không cộng dồn thêm đạm từ sữa/trứng
+      //    lên trên phần Đạm đã có, tránh vượt ngưỡng đạm ít ỏi trong ngày).
+      if (Math.random() > 0.5) {
+        const groups = this.lowProteinMode ? ['Trái cây'] : ['Trái cây', 'Sữa', 'Trứng'];
+        const g = groups[Math.floor(Math.random() * groups.length)];
+        const f = this.pickDefaultOrRandom(g, used);
+        if (f) {
+          const serving = this.getDefaultServing(f) || (this.capOf(g, f.name).min + 20);
+          items.push(this.makeItem(f, serving)); used.add(f.name);
+        }
+      }
+
+      // 3) Thỉnh thoảng một nhúm hạt (lạc/hạt điều/hạnh nhân) — bỏ qua khi
+      //    mục tiêu đạm thấp vì hạt (đặc biệt lạc) khá giàu đạm, dễ chiếm
+      //    hết phần ngân sách đạm ít ỏi trong ngày
+      if (!this.lowProteinMode && Math.random() > 0.7) {
+        const f = this.pickFood(this.poolFor('Hạt'), used);
+        if (f) { items.push(this.makeItem(f, this.capOf('Hạt', f.name).min)); used.add(f.name); }
+      }
+
+      // 4) Rau củ — chỉ 1 món; món thứ 2 CHỈ khi hợp nấu cùng món đầu
+      {
+        const vegPool = this.poolFor('Rau củ');
+        const f1 = this.pickFood(vegPool, used);
+        if (f1) {
+          items.push(this.makeItem(f1, 80)); used.add(f1.name);
+          const partners = this.VEG_PAIRS[f1.name] || [];
+          if (partners.length && Math.random() > 0.6) {
+            const f2 = vegPool.find(f => partners.includes(f.name) && !used.has(f.name));
+            if (f2) { items.push(this.makeItem(f2, 60)); used.add(f2.name); }
+          }
+        }
+      }
+
+      // 5) Tinh bột (cơm, hoặc miến/khoai nếu đạm mục tiêu thấp) — CÙNG 1
+      //    loại cho cả Trưa và Tối (sharedStarchFood), định lượng theo phần
+      //    năng lượng còn lại sau các món trên
+      let starchItem = null;
+      {
+        const f = (sharedStarchFood && !used.has(sharedStarchFood.name)) ? sharedStarchFood : null;
+        if (f) {
+          const usedKcal = this.mealKcal(items);
+          const remainingKcal = Math.max(mealKcalTarget - usedKcal, mealKcalTarget * 0.15);
+          const w = f.kcal ? (remainingKcal / f.kcal) * 100 : 80;
+          const cap = this.capOf(f.group, f.name);
+          starchItem = this.makeItem(f, Math.min(cap.max, Math.max(cap.min, w)));
+          items.push(starchItem); used.add(f.name);
+        }
+      }
+
+      return this.finalizeMeal(items, mealKcalTarget, starchItem, proteinItem);
+    },
+
+    // Bữa sáng: chọn tinh bột trước (bún/miến/phở/khoai lang), sau đó mới
+    // quyết định đạm — mặc định nhẹ nhàng (trứng/sữa), chỉ dùng thịt quen
+    // thuộc (bò/lợn/gà) khi món là bún/miến/phở kiểu "phở bò, bún chả..."
+    buildBreakfast(mealKcalTarget, mealProteinTarget) {
+      const items = [];
+      const used = new Set();
+
+      let starchItem = null;
+      {
+        const names = this.STARCH_POOL_BY_MEAL['Sáng'];
+        const pool = this.poolFor('Tinh bột').filter(f => names.includes(f.name));
+        const f = this.pickFoodLowP(pool, used);
+        if (f) {
+          const w = f.kcal ? ((mealKcalTarget * 0.45) / f.kcal) * 100 : 80;
+          const cap = this.capOf(f.group, f.name);
+          starchItem = this.makeItem(f, Math.min(cap.max, Math.max(cap.min, w)));
+          items.push(starchItem); used.add(f.name);
+        }
+      }
+
+      const noodleDishes = ['Bún', 'Miến dong', 'Bánh phở'];
+      const usesNoodle = !!(starchItem && noodleDishes.includes(starchItem.name));
+
+      let proteinItem = null;
+      {
+        if (usesNoodle && Math.random() > 0.35) {
+          const meatNames = ['Thịt bò loại I', 'Thịt lợn nạc', 'Thịt gà ta'];
+          const basePool = this.poolForMeal('Đạm', 'Sáng');
+          const pool = basePool.filter(f => meatNames.includes(f.name));
+          const f = this.pickFood(pool.length ? pool : basePool, used);
+          if (f) {
+            const w = (mealProteinTarget > 0 && f.protein) ? (mealProteinTarget / f.protein) * 100 : 50;
+            const cap = this.capOf(f.group, f.name);
+            proteinItem = this.makeItem(f, Math.min(cap.max, Math.max(cap.min, w)));
+            items.push(proteinItem); used.add(f.name);
+          }
+        } else {
+          const g = Math.random() > 0.5 ? 'Trứng' : 'Sữa';
+          const f = this.pickDefaultOrRandom(g, used);
+          if (f) {
+            let w = this.getDefaultServing(f) || 50;
+            if (mealProteinTarget > 0 && f.protein) {
+              const targetW = (mealProteinTarget / f.protein) * 100;
+              w = Math.max(w * 0.6, Math.min(w * 2, targetW));
+            }
+            const cap = this.capOf(g, f.name);
+            proteinItem = this.makeItem(f, Math.min(cap.max, Math.max(cap.min, w)));
+            items.push(proteinItem); used.add(f.name);
+          }
+        }
+      }
+
+      if (Math.random() > 0.35) {
+        const vegPool = this.poolFor('Rau củ');
+        const f = this.pickFood(vegPool, used);
+        if (f) { items.push(this.makeItem(f, 60)); used.add(f.name); }
+      }
+
+      if (Math.random() > 0.55) {
+        let remainingOptional = ['Trái cây', 'Sữa', 'Trứng'].filter(g => !(proteinItem && proteinItem.group === g));
+        if (this.lowProteinMode) remainingOptional = remainingOptional.filter(g => g === 'Trái cây');
+        if (remainingOptional.length) {
+          const g = remainingOptional[Math.floor(Math.random() * remainingOptional.length)];
+          const f = this.pickDefaultOrRandom(g, used);
+          if (f) {
+            const serving = this.getDefaultServing(f) || (this.capOf(g, f.name).min + 15);
+            items.push(this.makeItem(f, serving)); used.add(f.name);
+          }
+        }
+      }
+
+      return this.finalizeMeal(items, mealKcalTarget, starchItem, proteinItem);
+    },
+
+    // Bữa phụ: tinh bột nhẹ (khoai lang) kết hợp đạm nhẹ nhàng (sữa/trứng),
+    // đôi khi thêm trái cây. Không có thịt/cá.
+    buildSnack(mealKcalTarget) {
+      const items = [];
+      const used = new Set();
+
+      let starchItem = null;
+      {
+        const pool = this.poolFor('Tinh bột').filter(f => this.SNACK_STARCH_NAMES.includes(f.name));
+        const f = this.pickFood(pool, used);
+        if (f) {
+          const w = f.kcal ? ((mealKcalTarget * 0.55) / f.kcal) * 100 : 100;
+          starchItem = this.makeItem(f, w);
+          items.push(starchItem); used.add(f.name);
+        }
+      }
+
+      {
+        const g = Math.random() > 0.5 ? 'Sữa' : 'Trứng';
+        const f = this.pickDefaultOrRandom(g, used);
+        if (f) {
+          const serving = this.getDefaultServing(f) || (this.capOf(g, f.name).min + 10);
+          items.push(this.makeItem(f, serving)); used.add(f.name);
+        }
+      }
+
+      if (Math.random() > 0.5) {
+        const f = this.pickFruitFood(used);
+        if (f) { items.push(this.makeItem(f, 100)); used.add(f.name); }
+      }
+
+      return this.finalizeMeal(items, mealKcalTarget, starchItem, null, 150);
+    },
+
+    // Chuẩn hoá khối lượng theo cap, bù thêm nếu thiếu năng lượng, và cắt bớt
+    // nếu đã vượt quá xa mục tiêu (ceiling tổng ở cấp ngày sẽ tinh chỉnh lại
+    // lần cuối, đây chỉ là bước chặn thô ở cấp bữa ăn).
+    finalizeMeal(items, mealKcalTarget, starchItem, proteinItem, starchCapOverride) {
+      if (!items.length) return items;
+      items.forEach(it => {
+        const cap = this.capOf(it.group, it.name);
+        const max = starchCapOverride && it === starchItem ? Math.min(cap.max, starchCapOverride) : cap.max;
+        it.weight = this.roundQty(Math.min(max, Math.max(cap.min, it.weight)), it.name);
+      });
+
+      let attempts = 0;
+      while (this.mealKcal(items) < mealKcalTarget * 0.85 && attempts < 8) {
+        let grew = false;
+        if (starchItem) {
+          const cap = this.capOf(starchItem.group, starchItem.name);
+          const max = starchCapOverride ? Math.min(cap.max, starchCapOverride) : cap.max;
+          if (starchItem.weight < max) {
+            starchItem.weight = this.roundQty(Math.min(max, starchItem.weight + 20), starchItem.name);
+            grew = true;
+          }
+        }
+        if (!grew && proteinItem) {
+          const cap = this.capOf(proteinItem.group, proteinItem.name);
+          if (proteinItem.weight < cap.max) {
+            proteinItem.weight = this.roundQty(Math.min(cap.max, proteinItem.weight + 20), proteinItem.name);
+            grew = true;
+          }
+        }
+        if (!grew) break;
+        attempts++;
+      }
+
+      attempts = 0;
+      while (this.mealKcal(items) > mealKcalTarget * 1.25 && attempts < 8) {
+        const trimmable = items.filter(it => it !== starchItem && it !== proteinItem);
+        trimmable.sort((a, b) => this.itemKcal(b) - this.itemKcal(a));
+        const target = trimmable[0] || starchItem || proteinItem;
+        if (!target) break;
+        const cap = this.capOf(target.group, target.name);
+        const before = target.weight;
+        target.weight = this.roundQty(Math.max(cap.min, target.weight * 0.85), target.name);
+        if (target.weight === before) break;
+        attempts++;
+      }
+      return items;
+    },
+
+    // Đảm bảo mỗi ngày có 2-3 loại trái cây khác nhau (GI thấp ưu tiên)
+    ensureFruitVariety(day) {
+      const used = new Set(this.flattenItems(day).filter(it => it.group === 'Trái cây').map(it => it.name));
+      if (used.size >= 2) return;
+      const keys = day.mealKeys || this.MEALS;
+      const priority = m => (m === 'Trưa' ? 0 : m === 'Tối' ? 1 : m === 'Sáng' ? 2 : 3);
+      const order = [...keys].sort((a, b) => priority(a) - priority(b));
+      for (const m of order) {
+        if (used.size >= 2) break;
+        const hasFruit = (day.meals[m] || []).some(it => it.group === 'Trái cây');
+        if (hasFruit) continue;
+        const f = this.pickFruitFood(used);
+        if (f) { day.meals[m].push(this.makeItem(f, 100)); used.add(f.name); }
+      }
+    },
+
+    // Chất xơ tối thiểu 8g/1000kcal mục tiêu
+    ensureMinFiber(day) {
+      const minFiber = (this.patient.targetKcal / 1000) * 8;
+      const proteinCeilingFib = this.proteinRange.max;
+      let attempts = 0;
+      while (attempts < 30) {
+        const totals = this.computeTotals(day);
+        if (totals.fiber >= minFiber) break;
+        let grew = false;
+        const vegItems = this.flattenItems(day).filter(it => it.group === 'Rau củ');
+        if (vegItems.length) {
+          vegItems.sort((a, b) => {
+            const fa = this.getFood(a.group, a.name), fb = this.getFood(b.group, b.name);
+            return (fb.fiber || 0) - (fa.fiber || 0);
+          });
+          const top = vegItems[0];
+          const cap = this.capOf(top.group, top.name);
+          if (top.weight < cap.max) {
+            const before = top.weight;
+            top.weight = this.roundQty(Math.min(cap.max, top.weight + 20), top.name);
+            const afterTotals = this.computeTotals(day);
+            const proteinOk = !proteinCeilingFib || afterTotals.protein <= proteinCeilingFib * 1.05;
+            if (this.violatesLimits(day) || !proteinOk) top.weight = before; else grew = true;
+          }
+        }
+        if (!grew) {
+          const keys = day.mealKeys || this.MEALS;
+          const vegPool = this.poolFor('Rau củ')
+            .sort((a, b) => (b.fiber || 0) - (a.fiber || 0));
+          for (const m of keys) {
+            const used = new Set((day.meals[m] || []).map(i => i.name));
+            const f = vegPool.find(x => !used.has(x.name));
+            if (f) {
+              const item = this.makeItem(f, 50);
+              day.meals[m].push(item);
+              const afterTotals = this.computeTotals(day);
+              const proteinOk = !proteinCeilingFib || afterTotals.protein <= proteinCeilingFib * 1.05;
+              if (this.violatesLimits(day) || !proteinOk) { day.meals[m].pop(); continue; }
+              grew = true;
+              break;
+            }
+          }
+        }
+        if (!grew) {
+          // Rau đã hết chỗ tăng — thử trái cây hoặc hạt (cả hai đều có chất
+          // xơ đáng kể, đặc biệt hạnh nhân/ổi/bưởi)
+          const proteinCeiling = this.proteinRange.max;
+          for (const g of ['Trái cây', 'Hạt']) {
+            const items = this.flattenItems(day).filter(it => it.group === g)
+              .sort((a, b) => this.contribution(b, 'fiber') - this.contribution(a, 'fiber'));
+            for (const it of items) {
+              const cap = this.capOf(it.group, it.name);
+              if (it.weight >= cap.max) continue;
+              const before = it.weight;
+              it.weight = this.roundQty(Math.min(cap.max, it.weight + (g === 'Hạt' ? 5 : 20)), it.name);
+              const afterTotals = this.computeTotals(day);
+              const proteinOk = !proteinCeiling || afterTotals.protein <= proteinCeiling * 1.05;
+              if (this.violatesLimits(day) || !proteinOk) { it.weight = before; continue; }
+              grew = true; break;
+            }
+            if (grew) break;
+          }
+        }
+        if (!grew) {
+          const keys = day.mealKeys || this.MEALS;
+          const pool = [...this.poolFor('Trái cây'), ...this.poolFor('Hạt')]
+            .sort((a, b) => (b.fiber || 0) - (a.fiber || 0));
+          for (const m of keys) {
+            const used = new Set((day.meals[m] || []).map(i => i.name));
+            const f = pool.find(x => !used.has(x.name));
+            if (f) {
+              const w = f.group === 'Hạt' ? this.capOf(f.group, f.name).min : 80;
+              const item = this.makeItem(f, w);
+              day.meals[m].push(item);
+              if (this.violatesLimits(day)) { day.meals[m].pop(); continue; }
+              grew = true;
+              break;
+            }
+          }
+        }
+        if (!grew) break;
+        attempts++;
+      }
+    },
+
+    // Tối đa eggCap quả trứng/ngày — bớt từ bữa phụ trước, rồi tối, rồi trưa
+    enforceEggCap(day) {
+      const cap = this.eggCap;
+      const keys = day.mealKeys || this.MEALS;
+      let eggEntries = [];
+      keys.forEach(m => { (day.meals[m] || []).forEach(it => { if (it.group === 'Trứng') eggEntries.push({ it, meal: m }); }); });
+      if (eggEntries.length > cap) {
+        const priority = m => m.startsWith('Phụ') ? 0 : (m === 'Tối' ? 1 : (m === 'Trưa' ? 2 : 3));
+        eggEntries.sort((a, b) => priority(a.meal) - priority(b.meal));
+        let toRemove = eggEntries.length - cap;
+        for (const entry of eggEntries) {
+          if (toRemove <= 0) break;
+          day.meals[entry.meal] = day.meals[entry.meal].filter(x => x.uid !== entry.it.uid);
+          toRemove--;
+        }
+      }
+      // an toàn thêm: nếu tổng khối lượng trứng vẫn vượt ~cap quả (60g/quả),
+      // giảm bớt khối lượng thay vì để một quả "khổng lồ"
+      const remaining = this.flattenItems(day).filter(it => it.group === 'Trứng');
+      const totalW = remaining.reduce((s, it) => s + it.weight, 0);
+      const maxW = cap * 60;
+      if (totalW > maxW) {
+        let excess = totalW - maxW;
+        for (const it of remaining) {
+          if (excess <= 0) break;
+          const reducible = Math.max(0, it.weight - 30);
+          const cut = Math.min(reducible, excess);
+          if (cut > 0) { it.weight = this.roundQty(it.weight - cut, it.name); excess -= cut; }
+        }
+      }
+    },
+
+    limitActive(key) { return !!(this.patient.limits[key] && this.patient.limits[key].on); },
+
+    violatesLimits(day) {
+      const t = this.computeTotals(day);
+      const L = this.patient.limits;
+      if (L.kali.on && t.kali > L.kali.max) return true;
+      if (L.natri.on && t.natri > L.natri.max) return true;
+      if (L.phospho.on && t.phospho > L.phospho.max) return true;
+      if (L.lipid.on && t.lipid > L.lipid.max) return true;
+      return false;
+    },
+
+    enforceLimits(day) {
+      const L = this.patient.limits;
+      for (let iter = 0; iter < 60; iter++) {
+        const totals = this.computeTotals(day);
+        const overs = [];
+        if (L.kali.on && totals.kali > L.kali.max) overs.push(['kali', totals.kali / L.kali.max]);
+        if (L.natri.on && totals.natri > L.natri.max) overs.push(['natri', totals.natri / L.natri.max]);
+        if (L.phospho.on && totals.phospho > L.phospho.max) overs.push(['phospho', totals.phospho / L.phospho.max]);
+        if (L.lipid.on && totals.lipid > L.lipid.max) overs.push(['lipid', totals.lipid / L.lipid.max]);
+        if (!overs.length) break;
+        overs.sort((a, b) => b[1] - a[1]);
+        const nutrient = overs[0][0];
+        const items = this.flattenItems(day).filter(it => it.weight > 10)
+          .sort((a, b) => this.contribution(b, nutrient) - this.contribution(a, nutrient));
+        // Chọn món đóng góp cao nhất mà việc giảm 20% + làm tròn THỰC SỰ làm
+        // giảm khối lượng — nếu chỉ nhìn món cao nhất tuyệt đối mà nó bị "kẹt"
+        // (vd 20g×0.8=16g làm tròn lại về đúng 20g, không đổi gì) thì vòng lặp
+        // sẽ lặp vô ích trên cùng 1 món suốt 60 lần, bỏ sót các món khác vẫn
+        // còn giảm được — đúng lỗi đã gặp và sửa ở balanceProtein trước đây.
+        let target = null, newWeight = null;
+        for (const candidate of items) {
+          let w = this.roundQty(Math.max(10, candidate.weight * 0.8), candidate.name);
+          if (w === candidate.weight) w = this.roundQty(Math.max(10, candidate.weight - 10), candidate.name);
+          if (w !== candidate.weight) { target = candidate; newWeight = w; break; }
+        }
+        if (!target) break; // mọi món đóng góp đều đã ở mức tối thiểu — không thể giảm thêm
+        target.weight = newWeight;
+      }
+    },
+
+    balanceProtein(day) {
+      const maxTarget = this.proteinRange.max;
+      for (let iter = 0; iter < 80; iter++) {
+        const totals = this.computeTotals(day);
+        if (!maxTarget || totals.protein <= maxTarget) break;
+        // Xét TẤT CẢ các món (không chỉ Đạm/Sữa/Trứng/Tinh bột) — một số rau
+        // củ/đậu (VD: đậu đũa) cũng có lượng đạm đáng kể, đặc biệt khi bị
+        // tăng khối lượng lớn ở các bước bù năng lượng/chất xơ trước đó.
+        const items = this.flattenItems(day).filter(it => this.contribution(it, 'protein') > 0);
+        if (!items.length) break;
+        items.sort((a, b) => this.contribution(b, 'protein') - this.contribution(a, 'protein'));
+        // Chọn món đạm cao nhất mà VẪN còn giảm được (chưa chạm khối lượng
+        // tối thiểu) — nếu chỉ nhìn món cao nhất tuyệt đối mà nó đã ở sàn
+        // rồi thì sẽ bị "khựng" ở đó, bỏ sót các món khác vẫn còn giảm được.
+        let it = null;
+        for (const candidate of items) {
+          const cap = this.capOf(candidate.group, candidate.name);
+          if (candidate.weight > cap.min) { it = candidate; break; }
+        }
+        if (!it) break; // mọi món đóng góp đạm đều đã ở mức tối thiểu
+        const cap = this.capOf(it.group, it.name);
+        const before = it.weight;
+        let newWeight = this.roundQty(Math.max(cap.min, it.weight * 0.85), it.name);
+        if (newWeight === before) newWeight = this.roundQty(Math.max(cap.min, it.weight - 10), it.name);
+        if (newWeight === before) continue; // làm tròn không đổi được — thử vòng sau với danh sách cập nhật
+        it.weight = newWeight;
+        // chỉ bù năng lượng khi cắt từ đạm/sữa/trứng/rau/trái cây/hạt; nếu
+        // chính tinh bột bị cắt thì không bù bằng cách tăng tinh bột khác
+        if (it.group !== 'Tinh bột') {
+          const food = this.getFood(it.group, it.name);
+          const kcalLost = ((before - it.weight) / 100) * (food.kcal || 0);
+          if (kcalLost > 0) {
+            const starchItems = this.flattenItems(day).filter(x => x.group === 'Tinh bột');
+            if (starchItems.length) {
+              const s = starchItems[0];
+              const sfood = this.getFood(s.group, s.name);
+              if (sfood && sfood.kcal) {
+                const capS = this.capOf(s.group, s.name);
+                const addW = (kcalLost / sfood.kcal) * 100;
+                s.weight = this.roundQty(Math.min(capS.max, s.weight + addW), s.name);
+              }
+            }
+          }
+        }
+      }
+    },
+
+    // Dầu ô liu — đòn bẩy năng lượng/lipid CHÍNH (SKILL.md mục 3): ưu tiên
+    // dùng dầu ô liu để bù năng lượng còn thiếu VÀ nâng %L về khoảng khuyến
+    // nghị (mặc định 25%, chỉnh được qua tỉ lệ P:L:G) cùng lúc, vì dầu không
+    // chứa đạm/kali/natri và Phospho gần như không đáng kể (không có dữ liệu
+    // trong bảng gốc — coi như không đáng kể, không tính vào tổng Phospho).
+    // Gắn rõ dầu vào 1 món cụ thể trong bữa (qua item.prep) thay vì nhãn mơ
+    // hồ "(trộn)" — theo mục 7b.
+    applyOliveOilLever(day) {
+      const oilFood = this.getFood('Dầu/Chất béo', 'Dầu Oliu');
+      if (!oilFood) return;
+      const kcalTarget = this.patient.targetKcal;
+      if (!kcalTarget) return;
+
+      const targetLipidG = (kcalTarget * this.macroTargetLipidPct / 100) / 9;
+      let attempts = 0;
+      while (attempts < 10) {
+        const totals = this.computeTotals(day);
+        const lipidGap = targetLipidG - totals.lipid;
+        if (lipidGap <= 2) break; // đã đạt %L mục tiêu — không cố nhồi thêm dầu
+
+        const mainKeys = (day.mealKeys || this.MEALS).filter(m => !m.startsWith('Phụ'));
+        if (!mainKeys.length) break;
+
+        // ưu tiên bữa CHƯA có dầu; nếu tất cả đã có, chọn bữa có dầu nhưng
+        // chưa chạm trần ~20g/bữa (SKILL.md: tổng dầu thêm nên 10-20g/ngày,
+        // du di nếu bị giới hạn phospho/protein thấp buộc phải vượt)
+        let targetMealKey = mainKeys.find(m => !day.meals[m].some(it => it.name === 'Dầu Oliu'));
+        let existing = null;
+        if (!targetMealKey) {
+          for (const m of mainKeys) {
+            const it = day.meals[m].find(x => x.name === 'Dầu Oliu');
+            if (it && it.weight < 20) { targetMealKey = m; existing = it; break; }
+          }
+        }
+        if (!targetMealKey) break;
+
+        const step = 5;
+        if (existing) {
+          existing.weight = Math.min(20, existing.weight + step);
+        } else {
+          const item = this.makeItem(oilFood, step);
+          const mainDish = day.meals[targetMealKey].find(it => it.group === 'Đạm')
+            || day.meals[targetMealKey].find(it => it.group === 'Rau củ');
+          item.prep = mainDish ? `xào/áp chảo cùng ${mainDish.name}` : 'trộn/xào món chính trong bữa';
+          day.meals[targetMealKey].push(item);
+        }
+
+        if (this.violatesLimits(day)) {
+          if (existing) existing.weight -= step;
+          else day.meals[targetMealKey].pop();
+          break;
+        }
+
+        // Nếu thực đơn TRƯỚC đó đã gần đủ/đủ năng lượng, thêm dầu sẽ đẩy
+        // tổng vượt mục tiêu — cắt bớt tinh bột tương ứng để bù (SKILL.md
+        // mục 3, bước 3), giữ %L tăng lên mà không kéo Kcal vượt quá xa.
+        const afterTotals = this.computeTotals(day);
+        if (afterTotals.kcal > kcalTarget * 1.05) {
+          let kcalOver = afterTotals.kcal - kcalTarget;
+          const starchItems = this.flattenItems(day).filter(it => it.group === 'Tinh bột').sort((a, b) => b.weight - a.weight);
+          for (const s of starchItems) {
+            if (kcalOver <= 0) break;
+            const food = this.getFood(s.group, s.name);
+            if (!food || !food.kcal) continue;
+            const cap = this.capOf(s.group, s.name);
+            const maxTrimG = Math.max(0, s.weight - cap.min);
+            const trimG = Math.min(maxTrimG, (kcalOver / food.kcal) * 100);
+            if (trimG >= 5) {
+              s.weight = this.roundQty(s.weight - trimG, s.name);
+              kcalOver -= (trimG / 100) * food.kcal;
+            }
+          }
+        }
+        attempts++;
+      }
+    },
+
+    // Final pass: even out each day's total kcal toward the target by growing
+    // Tinh bột portions across meals, without breaking any *enabled* limit.
+    topUpEnergy(day) {
+      let attempts = 0;
+      while (attempts < 60) {
+        const totals = this.computeTotals(day);
+        if (totals.kcal >= this.patient.targetKcal * 0.97) break;
+
+        let allStarch = [];
+        (day.mealKeys || this.MEALS).forEach(m => {
+          (day.meals[m] || []).forEach(it => { if (it.group === 'Tinh bột') allStarch.push({ it, meal: m }); });
+        });
+
+        let grew = false;
+        allStarch.sort((a, b) => a.it.weight - b.it.weight);
+        for (const { it } of allStarch) {
+          const cap = this.capOf(it.group, it.name);
+          if (it.weight >= cap.max) continue;
+          const before = it.weight;
+          it.weight = this.roundQty(Math.min(cap.max, it.weight + 20), it.name);
+          if (this.violatesLimits(day)) { it.weight = before; continue; }
+          grew = true;
+          break;
+        }
+
+        if (!grew && this.patient.limits.phospho.on) {
+          // Sáng bị loại khỏi việc đổi món ở đây vì đổi tinh bột sáng có thể
+          // phá vỡ quy tắc "chỉ dùng thịt khi ăn bún/miến/phở" đã chốt lúc
+          // dựng bữa sáng — Sáng vẫn được TĂNG khối lượng ở vòng lặp trên,
+          // chỉ không bị đổi loại món ở đây.
+          const swappable = allStarch.filter(e => e.meal !== 'Sáng');
+          swappable.sort((a, b) => this.contribution(b.it, 'phospho') - this.contribution(a.it, 'phospho'));
+          const worstEntry = swappable[0];
+          if (worstEntry) {
+            const { it: worst, meal } = worstEntry;
+            const worstFood = this.getFood(worst.group, worst.name);
+            if (worstFood && (worstFood.phospho || 0) > 40) {
+              let alts = this.FOOD_DB.filter(f => f.group === 'Tinh bột' && f.name !== worst.name && (f.phospho == null || f.phospho < (worstFood.phospho || 0)));
+              if (meal.startsWith('Phụ')) alts = alts.filter(f => this.SNACK_STARCH_NAMES.includes(f.name));
+              else if (meal === 'Trưa' || meal === 'Tối') alts = alts.filter(f => this.mainStarchNames.includes(f.name));
+              else { const mealPool = this.STARCH_POOL_BY_MEAL[meal]; if (mealPool) alts = alts.filter(f => mealPool.includes(f.name)); }
+              if (alts.length) {
+                const repl = alts[Math.floor(Math.random() * alts.length)];
+                const oldName = worst.name;
+                worst.group = repl.group; worst.name = repl.name;
+                const newCap = this.capOf(repl.group, repl.name);
+                worst.weight = this.roundQty(Math.min(newCap.max, Math.max(newCap.min, worst.weight)), repl.name);
+                // Trưa/Tối luôn dùng cùng 1 loại tinh bột — nếu vừa đổi 1 bên
+                // thì đổi luôn bên kia cho khớp
+                if (meal === 'Trưa' || meal === 'Tối') {
+                  const otherMeal = meal === 'Trưa' ? 'Tối' : 'Trưa';
+                  const sibling = (day.meals[otherMeal] || []).find(x => x.group === 'Tinh bột' && x.name === oldName);
+                  if (sibling) {
+                    sibling.group = repl.group; sibling.name = repl.name;
+                    sibling.weight = this.roundQty(Math.min(newCap.max, Math.max(newCap.min, sibling.weight)), repl.name);
+                  }
+                }
+                grew = true;
+              }
+            }
+          }
+        }
+        if (!grew) break;
+        attempts++;
+      }
+
+      // Nếu tinh bột đã chạm trần ở mọi bữa mà vẫn chưa đủ năng lượng (và
+      // không có ngưỡng Phospho để kích hoạt đổi món), tăng dần các nhóm ít
+      // ảnh hưởng tới đạm (trái cây, hạt, rau, sữa) để bù nốt — KHÔNG tăng
+      // nhóm Đạm ở đây vì đạm đã có mục tiêu riêng (dễ vượt ngưỡng nếu tăng
+      // thêm ở bước này).
+      attempts = 0;
+      const growPriority = ['Trái cây', 'Hạt', 'Rau củ', 'Sữa'];
+      const proteinCeiling = this.proteinRange.max;
+      while (attempts < 40) {
+        const totals = this.computeTotals(day);
+        if (totals.kcal >= this.patient.targetKcal * 0.95) break;
+        let grew2 = false;
+        for (const g of growPriority) {
+          const items = this.flattenItems(day).filter(it => it.group === g).sort((a, b) => a.weight - b.weight);
+          for (const it of items) {
+            const cap = this.capOf(it.group, it.name);
+            if (it.weight >= cap.max) continue;
+            const before = it.weight;
+            it.weight = this.roundQty(Math.min(cap.max, it.weight + 15), it.name);
+            const afterTotals = this.computeTotals(day);
+            const proteinOk = !proteinCeiling || afterTotals.protein <= proteinCeiling * 1.05;
+            if (this.violatesLimits(day) || !proteinOk) { it.weight = before; continue; }
+            grew2 = true;
+            break;
+          }
+          if (grew2) break;
+        }
+        if (!grew2) break;
+        attempts++;
+      }
+    },
+
+    // Chặn trần năng lượng: nếu tổng ngày vượt quá ~10% mục tiêu, cắt bớt từ
+    // các món KHÔNG bắt buộc trước (hạt, trái cây, sữa, trứng thêm, rau),
+    // rồi mới đến tinh bột/đạm nếu vẫn còn vượt — giữ đúng phần đạm/tinh bột
+    // cốt lõi càng nhiều càng tốt trong khi vẫn bám sát mục tiêu Kcal.
+    enforceKcalCeiling(day) {
+      const target = this.patient.targetKcal;
+      if (!target) return;
+      const ceiling = target * 1.08;
+      const priorityGroups = ['Dầu/Chất béo', 'Hạt', 'Trái cây', 'Sữa', 'Trứng', 'Rau củ', 'Tinh bột', 'Đạm'];
+      let attempts = 0;
+      while (attempts < 60) {
+        const totals = this.computeTotals(day);
+        if (totals.kcal <= ceiling) break;
+        let trimmed = false;
+        for (const g of priorityGroups) {
+          const items = this.flattenItems(day).filter(it => it.group === g && it.weight > this.capOf(g, it.name).min);
+          if (!items.length) continue;
+          items.sort((a, b) => this.itemKcal(b) - this.itemKcal(a));
+          const it = items[0];
+          const cap = this.capOf(it.group, it.name);
+          const before = it.weight;
+          it.weight = this.roundQty(Math.max(cap.min, it.weight - 20), it.name);
+          if (it.weight !== before) { trimmed = true; break; }
+        }
+        if (!trimmed) break;
+        attempts++;
+      }
+    },
+
+    generateDay(index) {
+      const mains = this.mainMealNames;
+      const snacks = this.snackMealNames;
+      const mealKeys = [...mains, ...snacks];
+      const day = { index, label: 'Ngày ' + (index + 1), meals: {}, mealKeys, approved: false };
+      mealKeys.forEach(m => { day.meals[m] = []; });
+      const proteinMid = this.targetProteinMid;
+
+      // chọn 1 loại tinh bột dùng chung cho cả Trưa và Tối — cơm (gạo tẻ máy
+      // /gạo lứt) như thường lệ, hoặc miến/khoai sọ nếu mục tiêu đạm thấp
+      // (<1 g/kg/ngày) để giảm bớt đạm thực vật từ gạo
+      const mainStarchNames = this.mainStarchNames;
+      const mainStarchPool = this.poolFor('Tinh bột').filter(f => mainStarchNames.includes(f.name));
+      let dayStarchFood;
+      if (this.patient.hasDiabetes && !this.lowProteinMode && !this.patient.limits.phospho.on) {
+        // Có ĐTĐ, không bị giới hạn phospho cứng xung đột → ưu tiên gạo lứt
+        // (GI thấp hơn gạo trắng) theo SKILL.md mục 5. Nếu có giới hạn
+        // phospho cứng, giữ nguyên gạo tẻ máy (an toàn ràng buộc cứng hơn
+        // ưu tiên GI thấp — gạo lứt Phospho 246mg cao hơn nhiều gạo tẻ 104mg).
+        dayStarchFood = this.getFood('Tinh bột', 'Gạo lứt') || this.pickFoodLowP(mainStarchPool, null);
+      } else {
+        dayStarchFood = this.pickFoodLowP(mainStarchPool, null);
+      }
+
+      mains.forEach(m => {
+        const ratio = (this.mealRatios[m] || 0) / 100;
+        if (m === 'Sáng') {
+          day.meals[m] = this.buildBreakfast(this.patient.targetKcal * ratio, proteinMid * ratio);
+        } else {
+          day.meals[m] = this.buildMainMeal(m, this.patient.targetKcal * ratio, proteinMid * ratio, dayStarchFood);
+        }
+      });
+      snacks.forEach(m => {
+        const ratio = (this.mealRatios[m] || 0) / 100;
+        day.meals[m] = this.buildSnack(this.patient.targetKcal * ratio);
+      });
+
+      this.ensureFruitVariety(day);
+      this.ensureMinFiber(day);
+      this.enforceEggCap(day);
+      this.enforceLimits(day);
+      this.balanceProtein(day);
+      this.enforceLimits(day);
+      this.applyOliveOilLever(day);
+      this.enforceLimits(day);
+      this.topUpEnergy(day);
+      this.enforceLimits(day);
+      this.enforceKcalCeiling(day);
+      this.enforceLimits(day);
+      this.balanceProtein(day);
+      this.enforceLimits(day);
+      return day;
+    },
+
+    generateMenu() {
+      const n = parseInt(this.duration);
+      const newDays = [];
+      for (let i = 0; i < n; i++) newDays.push(this.generateDay(i));
+      this.days = newDays;
+      this.selectedDayIndex = null;
+      this.generated = true;
+      this.showToast(`Đã tạo thực đơn cho ${n} ngày.`);
+    },
+
+    regenerateDay(index) {
+      this.days[index] = this.generateDay(index);
+      this.showToast(`Đã tạo lại ${this.days[index].label}.`);
+    },
+
+    // ---------- UI actions ----------
+    openDay(index) { this.selectedDayIndex = index; this.swapOpenFor = null; },
+    closeDay() { this.selectedDayIndex = null; this.swapOpenFor = null; },
+    toggleApprove(day) { day.approved = !day.approved; },
+    approveAll() {
+      if (!this.days.length) return;
+      this.days.forEach(d => { d.approved = true; });
+      this.showToast(`Đã duyệt tất cả ${this.days.length} ngày.`);
+    },
+    unapproveAll() {
+      if (!this.days.length) return;
+      this.days.forEach(d => { d.approved = false; });
+      this.showToast('Đã bỏ duyệt tất cả các ngày.');
+    },
+    removeItem(day, meal, uid) {
+      day.meals[meal] = day.meals[meal].filter(i => i.uid !== uid);
+    },
+
+    // ---------- manual "thêm món" picker ----------
+    // Thiết kế đơn giản, không cần state toàn cục: mỗi thẻ bữa ăn tự giữ
+    // trạng thái đóng/mở + từ khoá tìm kiếm riêng (x-data cục bộ trong HTML),
+    // chỉ cần gọi 2 hàm này với "day"/"meal" lấy trực tiếp từ vòng lặp.
+    searchFoods(query) {
+      const q = (query || '').trim().toLowerCase();
+      let list = this.FOOD_DB;
+      if (q) list = list.filter(f => f.name.toLowerCase().includes(q));
+      return list.slice(0, 30);
+    },
+    addFoodItem(day, meal, food) {
+      if (!day || !meal || !food) return;
+      const serving = this.getDefaultServing(food) || this.capOf(food.group, food.name).min;
+      day.meals[meal].push(this.makeItem(food, serving));
+      this.showToast(`Đã thêm "${food.name}" vào ${meal}.`);
+    },
+
+    // ---------- smart swap ----------
+    // offer a broad set of same-group alternatives, closest-protein-density
+    // first (so the top suggestions are the most natural drop-in swaps)
+    getSwapCandidates(item) {
+      const food = this.getFood(item.group, item.name);
+      if (!food) return [];
+      const key = this.swapNutrientKey(item.group) || 'kcal';
+      const candidates = this.FOOD_DB.filter(f => f.group === item.group && f.name !== item.name);
+      candidates.sort((a, b) => {
+        const da = Math.abs((a[key] ?? 0) - (food[key] ?? 0));
+        const db = Math.abs((b[key] ?? 0) - (food[key] ?? 0));
+        return da - db;
+      });
+      return candidates.slice(0, 20);
+    },
+    // weight of the candidate needed to keep an equivalent amount of protein
+    // (falls back to equivalent kcal, then to the original weight, when
+    // protein data isn't available); standardized servings still win when set
+    // Đạm → giữ tương đương lượng Protein; Tinh bột/Trái cây → giữ tương
+    // đương lượng Carbohydrate; các nhóm khác → giữ tương đương Kcal
+    swapNutrientKey(group) {
+      if (group === 'Đạm') return 'protein';
+      if (group === 'Tinh bột' || group === 'Trái cây') return 'glucid';
+      return null;
+    },
+    computeSwapWeight(item, candidate) {
+      const oldFood = this.getFood(item.group, item.name);
+      const serving = this.getDefaultServing(candidate);
+      let w;
+      if (serving) {
+        w = serving;
+      } else {
+        const key = this.swapNutrientKey(item.group);
+        const oldAmount = (key && oldFood) ? (item.weight / 100) * (oldFood[key] || 0) : 0;
+        if (key && oldAmount > 0 && candidate[key]) {
+          w = (oldAmount / candidate[key]) * 100;
+        } else if (oldFood && oldFood.kcal && candidate.kcal) {
+          const oldKcal = (item.weight / 100) * oldFood.kcal;
+          w = (oldKcal / candidate.kcal) * 100;
+        } else {
+          w = item.weight;
+        }
+      }
+      const cap = this.capOf(candidate.group, candidate.name);
+      return this.roundQty(Math.min(cap.max, Math.max(cap.min, w)), candidate.name);
+    },
+    swapBasisLabel(group) {
+      const key = this.swapNutrientKey(group);
+      if (key === 'protein') return 'đạm tương đương';
+      if (key === 'glucid') return 'carb tương đương';
+      return 'kcal tương đương';
+    },
+    toggleSwap(uid) { this.swapOpenFor = this.swapOpenFor === uid ? null : uid; },
+    applySwap(item, candidate) {
+      const basis = this.swapBasisLabel(item.group);
+      const newWeight = this.computeSwapWeight(item, candidate);
+      item.group = candidate.group;
+      item.name = candidate.name;
+      item.weight = newWeight;
+      this.swapOpenFor = null;
+      this.showToast(`Đã đổi sang "${candidate.name}" (${newWeight}g, ${basis}).`);
+    },
+
+    // ---------- progress bar helpers ----------
+    pctOfMax(value, max) { if (!max) return 0; return Math.min(150, (value / max) * 100); },
+    pctOfTarget(value, target) { if (!target) return 0; return Math.min(150, (value / target) * 100); },
+    pctOfRange(value, min, max) { if (!max) return 0; return Math.min(150, (value / max) * 100); },
+    barColorMax(value, max) {
+      if (!max) return 'bg-slate-300';
+      const p = value / max;
+      if (p <= 0.7) return 'bg-emerald-500';
+      if (p <= 1.0) return 'bg-amber-500';
+      return 'bg-red-500';
+    },
+    barColorTarget(value, target) {
+      if (!target) return 'bg-slate-300';
+      const p = value / target;
+      if (p < 0.8) return 'bg-amber-500';
+      if (p <= 1.1) return 'bg-emerald-500';
+      return 'bg-red-500';
+    },
+    barColorRange(value, min, max) {
+      if (!max) return 'bg-slate-300';
+      if (min && value < min * 0.9) return 'bg-amber-500';
+      if (value <= max * 1.1) return 'bg-emerald-500';
+      return 'bg-red-500';
+    },
+    barColorInfo() { return 'bg-slate-400'; },
+    // tỉ lệ năng lượng từ Protein : Lipid : Glucid (%), dùng Atwater 4/9/4 kcal/g
+    macroRatio(day) {
+      const t = this.computeTotals(day);
+      const pKcal = (t.protein || 0) * 4;
+      const lKcal = (t.lipid || 0) * 9;
+      const gKcal = (t.glucid || 0) * 4;
+      const total = pKcal + lKcal + gKcal;
+      if (!total) return { p: 0, l: 0, g: 0 };
+      return {
+        p: Math.round((pKcal / total) * 100),
+        l: Math.round((lKcal / total) * 100),
+        g: Math.round((gKcal / total) * 100),
+      };
+    },
+    metricRows(day) {
+      if (!day) return [];
+      const t = this.computeTotals(day);
+      const range = this.proteinRange;
+      const L = this.patient.limits;
+      return [
+        { key: 'kcal', label: 'Năng lượng', unit: 'Kcal', value: t.kcal, target: this.patient.targetKcal, mode: 'target' },
+        { key: 'protein', label: 'Protein', unit: 'g', value: t.protein, targetMin: range.min, targetMax: range.max, mode: 'range' },
+        { key: 'lipid', label: 'Lipid', unit: 'g', value: t.lipid, target: L.lipid.on ? L.lipid.max : null, mode: 'max' },
+        { key: 'glucid', label: 'Carbohydrate', unit: 'g', value: t.glucid, mode: 'info' },
+        { key: 'fiber', label: 'Chất xơ', unit: 'g', value: t.fiber, mode: 'info' },
+        { key: 'kali', label: 'Kali (K⁺)', unit: 'mg', value: t.kali, target: L.kali.on ? L.kali.max : null, mode: 'max' },
+        { key: 'natri', label: 'Natri (Na⁺)', unit: 'mg', value: t.natri, target: L.natri.on ? L.natri.max : null, mode: 'max' },
+        { key: 'phospho', label: 'Phospho (P)', unit: 'mg', value: t.phospho, target: L.phospho.on ? L.phospho.max : null, mode: 'max' },
+      ];
+    },
+    barColorRow(row) {
+      if (row.mode === 'max') return this.barColorMax(row.value, row.target);
+      if (row.mode === 'range') return this.barColorRange(row.value, row.targetMin, row.targetMax);
+      if (row.mode === 'info') return this.barColorInfo();
+      return this.barColorTarget(row.value, row.target);
+    },
+    barPctRow(row) {
+      if (row.mode === 'max') return this.pctOfMax(row.value, row.target);
+      if (row.mode === 'range') return this.pctOfRange(row.value, row.targetMin, row.targetMax);
+      if (row.mode === 'info') return 0;
+      return this.pctOfTarget(row.value, row.target);
+    },
+    rowTargetDisplay(row) {
+      if (row.mode === 'range') return `${row.targetMin ?? '—'}–${row.targetMax ?? '—'}`;
+      if (row.mode === 'info') return '';
+      return row.target ?? 'Không giới hạn';
+    },
+    dayStatus(day) {
+      const rows = this.metricRows(day);
+      const overMax = rows.some(r => r.mode === 'max' && r.target && r.value > r.target);
+      const overRange = rows.some(r => r.mode === 'range' && r.targetMax && r.value > r.targetMax * 1.1);
+      if (overMax || overRange) return { color: 'bg-red-500', label: 'Vượt ngưỡng an toàn' };
+      const kcalRow = rows.find(r => r.key === 'kcal');
+      if (kcalRow && kcalRow.target && kcalRow.value < kcalRow.target * 0.9) return { color: 'bg-amber-500', label: 'Chưa đạt năng lượng mục tiêu' };
+      return { color: 'bg-emerald-500', label: 'Trong ngưỡng mục tiêu' };
+    },
+
+    showToast(msg) {
+      this.toast = msg;
+      clearTimeout(this.toastTimer);
+      this.toastTimer = setTimeout(() => { this.toast = ''; }, 3200);
+    },
+
+    // ---------- excel export ----------
+    // Quy đổi gạo sống -> "bát cơm" để hiển thị trên form bệnh nhân (SKILL.md
+    // mục 6) — chọn mức bát cơm gần nhất với khối lượng cơm chín quy đổi.
+    ricePortionLabel(item) {
+      const ratio = this.RICE_TO_COOKED_RATIO[item.name];
+      if (!ratio) return null;
+      const cookedG = item.weight * ratio;
+      let closest = this.RICE_BOWL_NAMES[0], minDiff = Infinity;
+      for (const b of this.RICE_BOWL_NAMES) {
+        const diff = Math.abs(b.cooked - cookedG);
+        if (diff < minDiff) { minDiff = diff; closest = b; }
+      }
+      return `${closest.label} (≈${Math.round(cookedG)}g cơm)`;
+    },
+    // Dòng hiển thị 1 món cho form xuất (Excel/Word): cơm quy đổi bát, dầu ăn
+    // gắn rõ dùng chế biến món nào (SKILL.md mục 6, 7b) thay vì nhãn mơ hồ.
+    dishLineForExport(item) {
+      const riceLabel = this.ricePortionLabel(item);
+      if (riceLabel) return `Cơm (từ ${item.name}) — ${riceLabel}`;
+      const prepSuffix = item.prep ? ` — ${item.prep}` : '';
+      return `${item.name} ${item.weight}g${prepSuffix}`;
+    },
+    exportExcel() {
+      if (!this.days.length) { this.showToast('Chưa có thực đơn để xuất.'); return; }
+      let exportDays = this.days.filter(d => d.approved);
+      if (!exportDays.length) {
+        exportDays = this.days;
+        this.showToast('Chưa duyệt ngày nào — xuất toàn bộ thực đơn.');
+      }
+
+      // gộp danh sách bữa ăn từ tất cả các ngày được xuất (đề phòng cấu hình
+      // bữa ăn đã thay đổi giữa các lần tạo thực đơn)
+      const mealCols = [];
+      exportDays.forEach(day => {
+        (day.mealKeys || this.MEALS).forEach(m => { if (!mealCols.includes(m)) mealCols.push(m); });
+      });
+
+      const mealLines = (day, meal) => {
+        const items = day.meals[meal];
+        if (!items || !items.length) return '—';
+        return items.map(it => this.dishLineForExport(it)).join('\n');
+      };
+
+      const menuRows = [['Ngày', 'Trạng thái', ...mealCols]];
+      exportDays.forEach(day => {
+        menuRows.push([
+          day.label,
+          day.approved ? 'Đã duyệt' : 'Chưa duyệt',
+          ...mealCols.map(meal => mealLines(day, meal)),
+        ]);
+      });
+
+      const infoRows = [
+        ['Họ tên bệnh nhân', this.patient.name || '(chưa nhập)'],
+        ['Cân nặng (kg)', this.patient.weight],
+        ['Thời lượng thực đơn', `${exportDays.length} ngày`],
+        ['Ngày xuất báo cáo', new Date().toLocaleDateString('vi-VN')],
+      ];
+
+      const wb = XLSX.utils.book_new();
+      const wsInfo = XLSX.utils.aoa_to_sheet(infoRows);
+      wsInfo['!cols'] = [{ wch: 26 }, { wch: 30 }];
+      XLSX.utils.book_append_sheet(wb, wsInfo, 'Thông tin');
+
+      const wsMenu = XLSX.utils.aoa_to_sheet(menuRows);
+      wsMenu['!cols'] = [{ wch: 10 }, { wch: 12 }, ...mealCols.map(() => ({ wch: 40 }))];
+      const rowHeights = [{ hpx: 20 }];
+      exportDays.forEach(day => {
+        const lineCounts = mealCols.map(meal => (day.meals[meal] && day.meals[meal].length) || 1);
+        rowHeights.push({ hpx: Math.max(20, Math.max(...lineCounts) * 15) });
+      });
+      wsMenu['!rows'] = rowHeights;
+      XLSX.utils.book_append_sheet(wb, wsMenu, 'Thực đơn');
+
+      const fname = `ThucDon_${this.patient.name ? this.patient.name.replace(/\s+/g, '_') + '_' : ''}${exportDays.length}Ngay.xlsx`;
+      XLSX.writeFile(wb, fname);
+      this.showToast('Đã xuất file Excel.');
+    },
+
+    // ---------- xuất file Word (mẫu bệnh viện) ----------
+    // Cấu trúc theo đúng assets/menu_docx_template.js của skill menu-ckd:
+    // letterhead góc trái + tiêu đề THỰC ĐƠN giữa trang (không kèm chẩn đoán)
+    // -> bảng 4 cột theo từng ngày (rowSpan theo bữa, hàng TỔNG CỘNG + tỉ lệ
+    // P:L:G bắt buộc) -> khối lưu ý định lượng -> ngắt trang -> CĂN CỨ TÍNH
+    // TOÁN (chẩn đoán, nhân trắc, năng lượng, đạm, kali/phospho, giả định).
+    async exportDocx() {
+      if (!this.days.length) { this.showToast('Chưa có thực đơn để xuất.'); return; }
+      if (typeof docx === 'undefined') {
+        this.showToast('Không tải được thư viện xuất Word — kiểm tra kết nối mạng rồi thử lại.');
+        return;
+      }
+      let exportDays = this.days.filter(d => d.approved);
+      if (!exportDays.length) {
+        exportDays = this.days;
+        this.showToast('Chưa duyệt ngày nào — xuất toàn bộ thực đơn.');
+      }
+
+      const {
+        Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
+        WidthType, AlignmentType, BorderStyle, ShadingType, VerticalAlign, PageBreak,
+      } = docx;
+      const PAGE_W = 11906, PAGE_H = 16838;
+
+      const cell = (text, opts = {}) => {
+        const { bold = false, size = 22, shade = null, align = AlignmentType.LEFT, width, rowSpan, columnSpan, italics = false } = opts;
+        const lines = String(text).split('\n');
+        return new TableCell({
+          width: width ? { size: width, type: WidthType.DXA } : undefined,
+          rowSpan, columnSpan,
+          verticalAlign: VerticalAlign.CENTER,
+          shading: shade ? { type: ShadingType.CLEAR, fill: shade } : undefined,
+          margins: { top: 100, bottom: 100, left: 120, right: 120 },
+          children: lines.map(l => new Paragraph({ alignment: align, spacing: { after: 0 }, children: [new TextRun({ text: l, bold, italics, size })] })),
+        });
+      };
+
+      const colWidths = [1500, 5300, 2100, 1500];
+      const tableWidth = colWidths.reduce((a, b) => a + b, 0);
+      const borderSet = {
+        top: { style: BorderStyle.SINGLE, size: 4, color: '999999' },
+        bottom: { style: BorderStyle.SINGLE, size: 4, color: '999999' },
+        left: { style: BorderStyle.SINGLE, size: 4, color: '999999' },
+        right: { style: BorderStyle.SINGLE, size: 4, color: '999999' },
+        insideHorizontal: { style: BorderStyle.SINGLE, size: 4, color: 'BFBFBF' },
+        insideVertical: { style: BorderStyle.SINGLE, size: 4, color: 'BFBFBF' },
+      };
+
+      const buildMenuTable = (meals, totals) => {
+        const headerRow = new TableRow({
+          tableHeader: true,
+          children: [
+            cell('Bữa ăn', { bold: true, shade: 'D9D9D9', align: AlignmentType.CENTER, width: colWidths[0] }),
+            cell('Tên món ăn', { bold: true, shade: 'D9D9D9', align: AlignmentType.CENTER, width: colWidths[1] }),
+            cell('Khối lượng', { bold: true, shade: 'D9D9D9', align: AlignmentType.CENTER, width: colWidths[2] }),
+            cell('Năng lượng bữa', { bold: true, shade: 'D9D9D9', align: AlignmentType.CENTER, width: colWidths[3] }),
+          ],
+        });
+        const bodyRows = [];
+        meals.forEach((meal, mIdx) => {
+          meal.dishes.forEach((d, dIdx) => {
+            const shade = mIdx % 2 === 0 ? 'FFFFFF' : 'F2F2F2';
+            const children = [];
+            if (dIdx === 0) children.push(cell(meal.name, { bold: true, shade, align: AlignmentType.CENTER, width: colWidths[0], rowSpan: meal.dishes.length }));
+            children.push(cell(d[0], { shade, width: colWidths[1] }));
+            children.push(cell(d[1], { shade, align: AlignmentType.CENTER, width: colWidths[2] }));
+            if (dIdx === 0) children.push(cell(meal.kcal, { shade, align: AlignmentType.CENTER, width: colWidths[3], rowSpan: meal.dishes.length }));
+            bodyRows.push(new TableRow({ children }));
+          });
+        });
+        const rows = [headerRow, ...bodyRows];
+        if (totals) {
+          rows.push(new TableRow({
+            children: [
+              cell('TỔNG CỘNG THỰC ĐƠN', { bold: true, size: 22, shade: 'BDD7EE', align: AlignmentType.CENTER, columnSpan: 2 }),
+              cell(`Protein: ${totals.P} g\n(${totals.Pkg} g/kg)`, { bold: true, size: 22, shade: 'BDD7EE', align: AlignmentType.CENTER, width: colWidths[2] }),
+              cell(`${totals.E} kcal`, { bold: true, size: 22, shade: 'BDD7EE', align: AlignmentType.CENTER, width: colWidths[3] }),
+            ],
+          }));
+          if (totals.PLG) {
+            rows.push(new TableRow({
+              children: [
+                cell('Tỷ lệ P : L : G (% năng lượng)', { bold: true, size: 22, shade: 'DEEBF7', align: AlignmentType.CENTER, columnSpan: 2 }),
+                cell(totals.PLG, { bold: true, size: 22, shade: 'DEEBF7', align: AlignmentType.CENTER, columnSpan: 2 }),
+              ],
+            }));
+          }
+        }
+        return new Table({ width: { size: tableWidth, type: WidthType.DXA }, columnWidths: colWidths, rows, borders: borderSet });
+      };
+
+      const buildInfoTable = (rows) => {
+        const trs = rows.map(([label, value]) => new TableRow({
+          children: [cell(label, { bold: true, size: 20, width: 3000 }), cell(value, { size: 20, width: 6100 })],
+        }));
+        return new Table({ width: { size: 9100, type: WidthType.DXA }, columnWidths: [3000, 6100], rows: trs, borders: borderSet });
+      };
+
+      const letterhead = (deptLines, dayLabel) => {
+        const deptParagraphs = deptLines.filter(Boolean).map((line, i, arr) =>
+          new Paragraph({ spacing: { after: i === arr.length - 1 ? 200 : 0 }, children: [new TextRun({ text: line, bold: true, size: 22 })] })
+        );
+        return [
+          ...deptParagraphs,
+          new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { before: 100, after: 100 },
+            children: [new TextRun({ text: 'THỰC ĐƠN', bold: true, size: 40 })],
+          }),
+          new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { after: 160 },
+            children: [new TextRun({ text: dayLabel, bold: true, size: 24, color: '2563EB' })],
+          }),
+          new Paragraph({
+            spacing: { after: 240 },
+            children: [
+              new TextRun({ text: 'Họ tên bệnh nhân: ', bold: true, size: 22 }),
+              new TextRun({ text: (this.patient.name || '..................................................') + '          ', size: 22 }),
+              new TextRun({ text: 'Ngày lập: ', bold: true, size: 22 }),
+              new TextRun({ text: new Date().toLocaleDateString('vi-VN'), size: 22 }),
+            ],
+          }),
+        ];
+      };
+
+      const noteBlock = () => {
+        const lines = [
+          'Khối lượng thực phẩm (thịt, cá, trứng, đậu phụ, rau, quả) là khối lượng sống, sạch (đã bỏ vỏ/xương/lõi), cân trước khi chế biến.',
+          'Quy ước trứng gà: 1 quả = 50 g.',
+          'Quy ước bát cơm (cơm đã nấu chín): nửa bát = 90 g; lưng bát = 120 g; 1 bát (miệng, chuẩn) = 150 g; bát cơm ngọn (đầy có ngọn) = 180 g.',
+          'Dầu ô liu dùng để trộn/xào/kho theo đúng khối lượng và món đã ghi rõ trong bảng — không thêm dầu/mỡ khác ngoài lượng đã định lượng.',
+          'Rau củ nên luộc/chần bỏ nước đầu trước khi chế biến để giảm bớt lượng kali.',
+          'Không dùng đường tinh luyện, hạn chế đồ ngọt chế biến sẵn.',
+          'Hạn chế thêm muối, nước mắm, bột canh, mì chính khi nêm nếm.',
+        ];
+        return [
+          new Paragraph({ spacing: { before: 260, after: 100 }, children: [new TextRun({ text: 'Quy ước và lưu ý khi định lượng', bold: true, size: 22 })] }),
+          ...lines.map((line, i) => new Paragraph({ spacing: { after: i === lines.length - 1 ? 200 : 40 }, children: [new TextRun({ text: '• ' + line, size: 20 })] })),
+        ];
+      };
+
+      const calcPage = (infoRows) => [
+        new Paragraph({ children: [new PageBreak()] }),
+        new Paragraph({ spacing: { before: 0, after: 160 }, children: [new TextRun({ text: 'CĂN CỨ TÍNH TOÁN', bold: true, size: 28 })] }),
+        buildInfoTable(infoRows),
+        new Paragraph({
+          spacing: { before: 200 },
+          children: [new TextRun({ text: 'Thực đơn mẫu mang tính tham khảo, cần điều chỉnh theo cân nặng thực tế, xét nghiệm điện giải định kỳ và khả năng dung nạp của bệnh nhân. Trang này có thể không in khi phát cho người bệnh.', italics: true, size: 18, color: '777777' })],
+        }),
+      ];
+
+      // ---- dựng dữ liệu từ state hiện tại của app ----
+      const deptLines = [this.patient.department, this.patient.hospital].filter(Boolean);
+      const range = this.proteinRange;
+      const bodyChildren = [];
+
+      exportDays.forEach((day, idx) => {
+        const t = this.computeTotals(day);
+        const keys = day.mealKeys || this.MEALS;
+        const meals = keys.map(m => ({
+          name: m,
+          kcal: `≈${Math.round(this.mealKcal(day.meals[m] || []))} kcal`,
+          dishes: (day.meals[m] && day.meals[m].length)
+            ? day.meals[m].map(it => [this.dishLineForExport(it), it.weight + ' g'])
+            : [['(không có món)', '—']],
+        }));
+        const macro = this.macroRatio ? this.macroRatio(day) : null;
+        const plg = macro ? `${macro.p}% : ${macro.l}% : ${macro.g}%` : '';
+        const totals = {
+          E: Math.round(t.kcal), P: Math.round(t.protein * 10) / 10,
+          Pkg: this.patient.weight ? (Math.round((t.protein / this.patient.weight) * 100) / 100) : '—',
+          PLG: plg,
+        };
+        if (idx > 0) bodyChildren.push(new Paragraph({ children: [new PageBreak()] }));
+        bodyChildren.push(...letterhead(deptLines, day.label), buildMenuTable(meals, totals));
+      });
+
+      bodyChildren.push(...noteBlock());
+
+      const infoRows = [
+        ['Chẩn đoán / mức đạm áp dụng', this.bracket.note],
+        ['Nhân trắc', `${this.patient.sex === 'nam' ? 'Nam' : 'Nữ'}, ${this.patient.age} tuổi, cao ${this.patient.height} cm, nặng ${this.patient.weight} kg${this.patient.isDialysis ? ' (cân nặng khô)' : ''}`],
+        ['Năng lượng mục tiêu', `BMR (Mifflin-St Jeor) = ${this.bmr} kcal × hệ số vận động ${this.activityFactor} = ${this.autoTEE} kcal/ngày${this.patient.kcalManual ? ' (đã chỉnh tay còn ' + this.patient.targetKcal + ' kcal)' : ''}`],
+        ['Protein mục tiêu', `${range.min}${range.min !== range.max ? '–' + range.max : ''} g/ngày (${this.bracket.min}${this.bracket.min !== this.bracket.max ? '–' + this.bracket.max : ''} g/kg/ngày)`],
+        ['Kali', this.patient.limits.kali.on ? `Có giới hạn — ≤ ${this.patient.limits.kali.max} mg/ngày` : 'Không giới hạn (không ghi nhận tăng kali máu)'],
+        ['Phospho', this.patient.limits.phospho.on ? `Có giới hạn — ≤ ${this.patient.limits.phospho.max} mg/ngày` : 'Không giới hạn (không ghi nhận tăng phospho máu)'],
+        ['Đái tháo đường', this.patient.hasDiabetes ? 'Có — ưu tiên thực phẩm GI thấp (táo tây GI 53 xác nhận), tránh hoàn toàn đường tinh luyện' : 'Không'],
+        ['Quy đổi gạo → cơm', 'Gạo tẻ máy sống : cơm chín ≈ 1 : 2. Gạo lứt sống : cơm chín ≈ 70 : 150 (đặc hơn gạo trắng).'],
+        ['Dầu ô liu', 'Dùng làm đòn bẩy năng lượng/lipid chính: E=900 kcal, L=100g/100g, K=1mg, Na=2mg/100g (theo bảng thành phần thực phẩm); Phospho không có dữ liệu trong bảng gốc, coi như không đáng kể. Tỉ lệ acid béo tham khảo y văn ngoài bảng: ≈73% MUFA, ≈10,5% PUFA, ≈13,8% SFA.'],
+        ['Loại trừ khỏi thực đơn hiển thị', 'Muối, nước mắm, bột canh, mì chính không tính và không hiển thị trong bảng món ăn. Đường tinh luyện cấm tuyệt đối với mọi bệnh nhân CKD.'],
+        ['Số ngày xuất', `${exportDays.length} ngày (${exportDays.filter(d => d.approved).length} ngày đã duyệt)`],
+      ];
+      bodyChildren.push(...calcPage(infoRows));
+
+      const doc = new Document({
+        sections: [{
+          properties: { page: { size: { width: PAGE_W, height: PAGE_H }, margin: { top: 900, bottom: 900, left: 1000, right: 1000 } } },
+          children: bodyChildren,
+        }],
+      });
+
+      try {
+        const blob = await Packer.toBlob(doc);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ThucDon_${this.patient.name ? this.patient.name.replace(/\s+/g, '_') + '_' : ''}${exportDays.length}Ngay.docx`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        this.showToast('Đã xuất file Word.');
+      } catch (e) {
+        console.error(e);
+        this.showToast('Lỗi khi xuất file Word: ' + e.message);
+      }
+    },
+  };
+}
+
+
+</script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+          mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+        },
+        colors: {
+          brand: {
+            50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd',
+            400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8',
+            800: '#1e40af', 900: '#1e3a8a',
+          },
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { font-family: 'Inter', ui-sans-serif, system-ui; }
+  body { -webkit-font-smoothing: antialiased; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  [x-cloak] { display: none !important; }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { opacity: 1; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .drawer-enter { transition: transform .28s cubic-bezier(.16,1,.3,1), opacity .28s ease; }
+  .card-hover { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+  .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -8px rgba(30,64,175,.18); }
+  .bar-track { background: #eef2f7; }
+  .bar-fill { transition: width .35s cubic-bezier(.16,1,.3,1); }
+  .toggle-dot { transition: transform .18s ease; }
+</style>
+
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased" x-data="app()" x-init="init()">
+
+<!-- ============ HEADER ============ -->
+<header class="sticky top-0 z-30 bg-white border-b border-slate-200">
+  <div class="px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 flex items-center justify-center text-white font-bold text-lg shrink-0 shadow-sm">Rx</div>
+      <div class="min-w-0">
+        <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">Bộ Công Cụ Lập Thực Đơn Cá Thể Hóa</h1>
+        <p class="text-xs text-slate-500 truncate">Dinh dưỡng lâm sàng — Bệnh thận mạn · Dữ liệu: Bảng TP chuẩn menu-ckd (119 thực phẩm, 8 nhóm)</p>
+      </div>
+    </div>
+    <div class="hidden sm:flex items-center gap-2 shrink-0">
+      <span class="text-xs px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 font-medium border border-brand-100" x-show="generated" x-cloak>
+        <span x-text="approvedCount"></span>/<span x-text="days.length"></span> ngày đã duyệt
+      </span>
+    </div>
+  </div>
+</header>
+
+<div class="flex flex-col lg:flex-row">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="w-full lg:w-[380px] shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 lg:h-[calc(100vh-61px)] lg:sticky lg:top-[61px] overflow-y-auto">
+    <div class="p-5 space-y-7">
+
+      <!-- Patient profile -->
+      <section>
+        <h2 class="text-xs font-bold uppercase tracking-wide text-slate-400 mb-3">Hồ sơ bệnh nhân</h2>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Họ tên bệnh nhân</label>
+            <input type="text" x-model="patient.name" placeholder="VD: Nguyễn Văn A"
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Giới</label>
+              <select x-model="patient.sex" @change="syncTEEFromCalc()"
+                class="w-full rounded-lg border border-slate-300 px-2 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                <option value="nam">Nam</option>
+                <option value="nu">Nữ</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Tuổi</label>
+              <input type="number" min="0" step="1" x-model.number="patient.age" @input="syncTEEFromCalc()"
+                class="w-full rounded-lg border border-slate-300 px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Cao (cm)</label>
+              <input type="number" min="0" step="1" x-model.number="patient.height" @input="syncTEEFromCalc()"
+                class="w-full rounded-lg border border-slate-300 px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">
+              Cân nặng <span x-show="patient.isDialysis" class="text-brand-600">(cân nặng khô)</span> (kg)
+            </label>
+            <input type="number" min="1" step="0.1" x-model.number="patient.weight" @input="syncTEEFromCalc()"
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Mức độ vận động</label>
+            <select x-model="patient.activityLevel" @change="syncTEEFromCalc()"
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+              <template x-for="lvl in ACTIVITY_LEVELS" :key="lvl.key">
+                <option :value="lvl.key" x-text="lvl.label + ' (×' + lvl.value + ')'"></option>
+              </template>
+            </select>
+          </div>
+          <div class="flex flex-col gap-2 pt-1">
+            <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+              <input type="checkbox" x-model="patient.isDialysis" class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+              Đang lọc máu chu kỳ (dùng cân nặng khô)
+            </label>
+            <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+              <input type="checkbox" x-model="patient.hasDiabetes" class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+              Có đái tháo đường kèm theo (ưu tiên thực phẩm GI thấp)
+            </label>
+          </div>
+          <details class="text-xs">
+            <summary class="cursor-pointer text-slate-500 hover:text-slate-700 select-none">Thông tin khoa/bệnh viện (cho form Word)</summary>
+            <div class="mt-2 space-y-2">
+              <input type="text" x-model="patient.department" placeholder="VD: KHOA DINH DƯỠNG & TIẾT CHẾ"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+              <input type="text" x-model="patient.hospital" placeholder="VD: BỆNH VIỆN ĐẠI HỌC Y HÀ NỘI"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Protein target -->
+      <section>
+        <h2 class="text-xs font-bold uppercase tracking-wide text-slate-400 mb-3">Mục tiêu Protein</h2>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Mức đạm khuyến nghị (KDIGO 2024 / KDOQI 2020 / ESPEN 2021)</label>
+            <select x-model="patient.proteinBracketKey"
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+              <template x-for="b in PROTEIN_BRACKETS" :key="b.key">
+                <option :value="b.key" x-text="(b.min === b.max ? (b.min + ' g/kg/ngày (cố định)') : (b.min + ' – ' + b.max + ' g/kg/ngày'))"></option>
+              </template>
+            </select>
+            <p class="text-[11px] text-slate-400 mt-1" x-text="bracket.note"></p>
+          </div>
+
+          <div class="rounded-lg bg-slate-50 border border-slate-200 p-3 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] text-slate-500">Protein mục tiêu (khoảng, tự động)</p>
+              <p class="text-lg font-bold text-brand-700 tabular"><span x-text="autoProteinRange.min"></span>–<span x-text="autoProteinRange.max"></span> <span class="text-xs font-medium text-slate-400">g/ngày</span></p>
+            </div>
+            <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+              <input type="checkbox" x-model="patient.proteinManual"
+                @change="if(patient.proteinManual){ patient.proteinOverrideMin = patient.proteinOverrideMin ?? autoProteinRange.min; patient.proteinOverrideMax = patient.proteinOverrideMax ?? autoProteinRange.max; }"
+                class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+              Tùy chỉnh
+            </label>
+          </div>
+
+          <div x-show="patient.proteinManual" x-cloak class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Tối thiểu (g/ngày)</label>
+              <input type="number" min="0" step="1" x-model.number="patient.proteinOverrideMin"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Tối đa (g/ngày)</label>
+              <input type="number" min="0" step="1" x-model.number="patient.proteinOverrideMax"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+            </div>
+          </div>
+        </div>
+
+      </section>
+      <!-- Thresholds -->
+      <section>
+        <h2 class="text-xs font-bold uppercase tracking-wide text-slate-400 mb-3">Ngưỡng dinh dưỡng</h2>
+        <div class="space-y-3">
+          <div class="rounded-lg bg-slate-50 border border-slate-200 p-3 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] text-slate-500">Năng lượng mục tiêu (TEE, tự động)</p>
+              <p class="text-lg font-bold text-brand-700 tabular"><span x-text="autoTEE"></span> <span class="text-xs font-medium text-slate-400">kcal/ngày</span></p>
+              <p class="text-[10px] text-slate-400">BMR <span x-text="bmr"></span> × <span x-text="activityFactor"></span> (Mifflin-St Jeor)</p>
+            </div>
+            <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+              <input type="checkbox" x-model="patient.kcalManual" @change="syncTEEFromCalc()"
+                class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+              Tùy chỉnh
+            </label>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Tổng năng lượng mục tiêu (Kcal/ngày)</label>
+            <input type="number" min="0" step="10" x-model.number="patient.targetKcal" :disabled="!patient.kcalManual"
+              @input="patient.kcalManual = true"
+              :class="!patient.kcalManual ? 'bg-slate-50 text-slate-400' : ''"
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+            <p class="text-[11px] text-slate-400 mt-1"><span x-text="kcalPerKg"></span> kcal/kg/ngày</p>
+          </div>
+
+          <!-- P:L:G target ratio -->
+          <div class="rounded-lg border border-slate-200 px-3 py-2.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-slate-600">Tỉ lệ P:L:G mục tiêu</span>
+              <span class="text-[11px] font-medium tabular"
+                :class="(macroTargetProteinPct + macroTargetLipidPct + macroTargetCarbPct) === 100 ? 'text-emerald-600' : 'text-amber-600'">
+                <span x-text="macroTargetProteinPct"></span>:<span x-text="macroTargetLipidPct"></span>:<span x-text="macroTargetCarbPct"></span>
+              </span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] text-slate-500 w-20 shrink-0">Protein (mục tiêu)</span>
+                <div class="flex-1 bar-track h-2 rounded-full overflow-hidden"><div class="h-full bg-rose-400 rounded-full" :style="'width:'+macroTargetProteinPct+'%'"></div></div>
+                <span class="text-[11px] text-slate-500 w-9 text-right tabular" x-text="macroTargetProteinPct + '%'"></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] text-slate-500 w-20 shrink-0">Lipid</span>
+                <input type="range" min="0" :max="macroTargetRemainingPct" step="1" :value="macroTargetLipidPct"
+                  @input="setMacroLipidPct($event.target.value)" class="flex-1 accent-amber-500">
+                <input type="number" min="0" :max="macroTargetRemainingPct" step="1" :value="fmt(macroTargetLipidPct,0)"
+                  @change="setMacroLipidPct($event.target.value)"
+                  class="w-11 rounded-md border border-slate-300 px-1 py-1 text-xs text-right tabular focus:outline-none focus:ring-2 focus:ring-brand-500">
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] text-slate-500 w-20 shrink-0">Carbohydrate</span>
+                <input type="range" min="0" :max="macroTargetRemainingPct" step="1" :value="macroTargetCarbPct"
+                  @input="setMacroCarbPct($event.target.value)" class="flex-1 accent-sky-500">
+                <input type="number" min="0" :max="macroTargetRemainingPct" step="1" :value="fmt(macroTargetCarbPct,0)"
+                  @change="setMacroCarbPct($event.target.value)"
+                  class="w-11 rounded-md border border-slate-300 px-1 py-1 text-xs text-right tabular focus:outline-none focus:ring-2 focus:ring-brand-500">
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-2">Protein lấy theo mục tiêu đạm đã đặt ở trên. Chỉnh Lipid hoặc Carbohydrate sẽ tự bù phần còn lại — điều chỉnh Lipid % sẽ tự cập nhật ngưỡng Lipid tối đa (g) bên dưới.</p>
+          </div>
+
+          <p class="text-[11px] text-slate-400">Bật công tắc nếu cần áp giới hạn cụ thể theo chỉ định; mặc định tắt = không hạn chế.</p>
+
+          <div class="space-y-2">
+            <div class="rounded-lg border border-slate-200 px-3 py-2">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-medium text-slate-600">Kali tối đa (mg)</span>
+                <button type="button" @click="patient.limits.kali.on = !patient.limits.kali.on"
+                  class="relative w-9 h-5 rounded-full transition-colors" :class="patient.limits.kali.on ? 'bg-brand-600' : 'bg-slate-200'">
+                  <span class="toggle-dot absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow" :class="patient.limits.kali.on ? 'translate-x-4' : 'translate-x-0'"></span>
+                </button>
+              </div>
+              <input type="number" min="0" step="10" x-model.number="patient.limits.kali.max" :disabled="!patient.limits.kali.on"
+                class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm disabled:opacity-40 disabled:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+            </div>
+
+            <div class="rounded-lg border border-slate-200 px-3 py-2">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-medium text-slate-600">Natri tối đa (mg)</span>
+                <button type="button" @click="patient.limits.natri.on = !patient.limits.natri.on"
+                  class="relative w-9 h-5 rounded-full transition-colors" :class="patient.limits.natri.on ? 'bg-brand-600' : 'bg-slate-200'">
+                  <span class="toggle-dot absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow" :class="patient.limits.natri.on ? 'translate-x-4' : 'translate-x-0'"></span>
+                </button>
+              </div>
+              <input type="number" min="0" step="10" x-model.number="patient.limits.natri.max" :disabled="!patient.limits.natri.on"
+                class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm disabled:opacity-40 disabled:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+            </div>
+
+            <div class="rounded-lg border border-slate-200 px-3 py-2">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-medium text-slate-600">Phospho tối đa (mg)</span>
+                <button type="button" @click="patient.limits.phospho.on = !patient.limits.phospho.on"
+                  class="relative w-9 h-5 rounded-full transition-colors" :class="patient.limits.phospho.on ? 'bg-brand-600' : 'bg-slate-200'">
+                  <span class="toggle-dot absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow" :class="patient.limits.phospho.on ? 'translate-x-4' : 'translate-x-0'"></span>
+                </button>
+              </div>
+              <input type="number" min="0" step="10" x-model.number="patient.limits.phospho.max" :disabled="!patient.limits.phospho.on"
+                class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm disabled:opacity-40 disabled:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+            </div>
+
+            <div class="rounded-lg border border-slate-200 px-3 py-2">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-medium text-slate-600">Lipid tối đa (g)</span>
+                <button type="button" @click="patient.limits.lipid.on = !patient.limits.lipid.on"
+                  class="relative w-9 h-5 rounded-full transition-colors" :class="patient.limits.lipid.on ? 'bg-brand-600' : 'bg-slate-200'">
+                  <span class="toggle-dot absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow" :class="patient.limits.lipid.on ? 'translate-x-4' : 'translate-x-0'"></span>
+                </button>
+              </div>
+              <input type="number" min="0" step="1" x-model.number="patient.limits.lipid.max" :disabled="!patient.limits.lipid.on"
+                class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm disabled:opacity-40 disabled:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Số bữa ăn & phân bổ năng lượng -->
+      <section>
+        <h2 class="text-xs font-bold uppercase tracking-wide text-slate-400 mb-3">Số bữa ăn & phân bổ năng lượng</h2>
+        <div class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Bữa chính</label>
+              <select x-model.number="mealPlan.mainCount" @change="resetMealRatios()"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                <option :value="3">3 bữa (Sáng-Trưa-Tối)</option>
+                <option :value="2">2 bữa (Trưa-Tối)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Bữa phụ</label>
+              <select x-model.number="mealPlan.snackCount" @change="resetMealRatios()"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                <option :value="0">0 bữa</option>
+                <option :value="1">1 bữa</option>
+                <option :value="2">2 bữa</option>
+                <option :value="3">3 bữa</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-medium text-slate-600">Tỉ lệ phân bổ năng lượng mỗi bữa</span>
+              <button type="button" @click="resetMealRatios()" class="text-[11px] text-brand-600 hover:text-brand-700 font-medium">Đặt lại mặc định</button>
+            </div>
+            <div class="space-y-1.5">
+              <template x-for="m in MEALS" :key="m">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-slate-600 w-16 shrink-0 truncate" x-text="m"></span>
+                  <input type="range" min="0" max="100" step="1" :value="mealRatios[m]"
+                    @input="setMealRatio(m, $event.target.value)"
+                    class="flex-1 accent-brand-600">
+                  <div class="flex items-center gap-0.5 w-16 shrink-0 justify-end">
+                    <input type="number" min="0" max="100" step="1" :value="fmt(mealRatios[m],0)"
+                      @change="setMealRatio(m, $event.target.value)"
+                      class="w-12 rounded-md border border-slate-300 px-1.5 py-1 text-xs text-right tabular focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <span class="text-[11px] text-slate-400">%</span>
+                  </div>
+                </div>
+              </template>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1.5">Chỉnh 1 bữa sẽ tự phân bổ lại phần còn lại cho các bữa khác, luôn giữ tổng 100%.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Duration -->
+      <section>
+        <h2 class="text-xs font-bold uppercase tracking-wide text-slate-400 mb-3">Thời lượng thực đơn</h2>
+        <div class="grid grid-cols-2 gap-2">
+          <template x-for="d in DURATIONS" :key="d.value">
+            <button type="button" @click="duration = d.value"
+              class="text-xs font-medium rounded-lg border px-3 py-2 transition-colors text-left"
+              :class="duration === d.value ? 'bg-brand-600 border-brand-600 text-white shadow-sm' : 'border-slate-200 text-slate-600 hover:border-brand-300 hover:bg-brand-50'"
+              x-text="d.label"></button>
+          </template>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <section class="space-y-2 pt-1">
+        <button type="button" @click="generateMenu()"
+          class="w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm py-2.5 shadow-sm transition-colors flex items-center justify-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          <span x-text="generated ? 'Tạo lại thực đơn' : 'Tạo thực đơn'"></span>
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" @click="exportExcel()" :disabled="!generated"
+            class="rounded-xl border border-slate-300 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-50 text-slate-700 font-semibold text-xs py-2.5 transition-colors flex items-center justify-center gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Excel
+          </button>
+          <button type="button" @click="exportDocx()" :disabled="!generated"
+            class="rounded-xl border border-slate-300 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-50 text-slate-700 font-semibold text-xs py-2.5 transition-colors flex items-center justify-center gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Word (mẫu BV)
+          </button>
+        </div>
+        <p class="text-[10px] text-slate-400 text-center">Xuất ngày đã duyệt — nếu chưa duyệt ngày nào sẽ xuất toàn bộ</p>
+      </section>
+
+    </div>
+  </aside>
+  <!-- ============ MAIN WORKSPACE ============ -->
+  <main class="flex-1 min-w-0 p-5 sm:p-7">
+
+    <!-- Empty state -->
+    <div x-show="!generated" class="max-w-lg mx-auto text-center py-20">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-50 flex items-center justify-center mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      </div>
+      <h2 class="text-lg font-bold text-slate-800 mb-2">Chưa có thực đơn nào</h2>
+      <p class="text-sm text-slate-500 leading-relaxed">Nhập thông tin bệnh nhân và ngưỡng dinh dưỡng ở thanh bên trái, chọn thời lượng thực đơn rồi bấm <span class="font-semibold text-slate-700">"Tạo thực đơn"</span> để bắt đầu.</p>
+    </div>
+
+    <!-- Generated content -->
+    <div x-show="generated" x-cloak>
+
+      <!-- Disclaimer banner -->
+      <div class="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 flex gap-3 text-sm text-amber-800">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+        <p class="leading-relaxed">
+          Bữa Trưa/Tối dùng cơm (gạo tẻ máy/gạo lứt); bữa Sáng linh hoạt bún/miến/phở/khoai lang; bữa Phụ chỉ dùng khoai lang kèm sữa/trứng, không thịt cá. Đạm ưu tiên nguyên liệu quen thuộc (bò, lợn, gà ta, tôm, cá hồi, cá chép); đã loại các món ít dùng như thịt cừu. Định lượng làm tròn chục gam (bánh mì theo lát 25g). Các ngưỡng Kali/Natri/Phospho/Lipid <span class="font-semibold">mặc định không giới hạn</span> — bật công tắc ở thanh bên trái nếu cần áp dụng theo chỉ định. Công cụ chỉ mang tính hỗ trợ, không thay thế đánh giá lâm sàng.
+        </p>
+      </div>
+
+      <!-- View mode toggle -->
+      <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+        <div class="inline-flex rounded-lg border border-slate-200 bg-white p-1">
+          <button type="button" @click="viewMode = 'grid'"
+            class="text-xs font-semibold px-3 py-1.5 rounded-md transition-colors"
+            :class="viewMode === 'grid' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-700'">
+            Lưới lịch
+          </button>
+          <button type="button" @click="viewMode = 'all'"
+            class="text-xs font-semibold px-3 py-1.5 rounded-md transition-colors"
+            :class="viewMode === 'all' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-700'">
+            Duyệt tất cả trong 1 lần xem
+          </button>
+        </div>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" @click="approveAll()"
+            class="text-xs font-semibold px-3 py-1.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors flex items-center gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            Duyệt tất cả
+          </button>
+          <button type="button" @click="unapproveAll()"
+            class="text-xs font-medium px-3 py-1.5 rounded-md border border-slate-200 text-slate-500 hover:bg-slate-50 transition-colors">
+            Bỏ duyệt tất cả
+          </button>
+        </div>
+        <span class="text-xs text-slate-400 basis-full" x-show="viewMode === 'all'">Cuộn xuống để xem lần lượt từng ngày · chỉnh khối lượng và duyệt ngay tại đây</span>
+      </div>
+
+      <!-- ===== GRID VIEW ===== -->
+      <div x-show="viewMode === 'grid'" x-cloak class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4">
+        <template x-for="(day, idx) in days" :key="idx">
+          <button type="button" @click="openDay(idx)"
+            class="card-hover text-left bg-white border border-slate-200 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <div class="flex items-start justify-between mb-2">
+              <span class="text-sm font-bold text-slate-800" x-text="day.label"></span>
+              <span class="w-2.5 h-2.5 rounded-full mt-1" :class="dayStatus(day).color" :title="dayStatus(day).label"></span>
+            </div>
+            <p class="text-xl font-extrabold text-brand-700 tabular" x-text="fmt(computeTotals(day).kcal,0)"></p>
+            <p class="text-[11px] text-slate-400 mb-3">Kcal / mục tiêu <span x-text="patient.targetKcal"></span></p>
+            <div class="flex items-center justify-between text-[11px] text-slate-500">
+              <span>Protein <span class="font-semibold text-slate-700 tabular" x-text="fmt(computeTotals(day).protein,1)"></span>g</span>
+              <span class="inline-flex items-center gap-1 font-medium"
+                :class="day.approved ? 'text-emerald-600' : 'text-slate-400'">
+                <svg x-show="day.approved" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                <span x-text="day.approved ? 'Đã duyệt' : 'Chưa duyệt'"></span>
+              </span>
+            </div>
+          </button>
+        </template>
+      </div>
+
+      <!-- ===== REVIEW-ALL VIEW ===== -->
+      <div x-show="viewMode === 'all'" x-cloak class="space-y-5">
+        <template x-for="(day, idx) in days" :key="'all-' + idx">
+          <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+            <!-- day header -->
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3 flex-wrap">
+              <div class="flex items-center gap-3">
+                <h3 class="text-base font-bold text-slate-900" x-text="day.label"></h3>
+                <span class="text-[11px] px-2 py-0.5 rounded-full font-medium"
+                  :class="dayStatus(day).color === 'bg-red-500' ? 'bg-red-50 text-red-600' : (dayStatus(day).color === 'bg-amber-500' ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700')"
+                  x-text="dayStatus(day).label"></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" @click="regenerateDay(idx)" title="Tạo lại ngày này"
+                  class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center justify-center text-slate-500">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6M3 22v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L21 8M3 16l2.64 2.36A9 9 0 0 0 20.49 15"/></svg>
+                </button>
+                <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer select-none"
+                  :class="day.approved ? 'text-emerald-700' : 'text-slate-500'">
+                  <span x-text="day.approved ? 'Đã duyệt' : 'Duyệt ngày này'"></span>
+                  <button type="button" @click="toggleApprove(day)"
+                    class="relative w-10 h-6 rounded-full transition-colors" :class="day.approved ? 'bg-emerald-500' : 'bg-slate-300'">
+                    <span class="toggle-dot absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow" :class="day.approved ? 'translate-x-4' : 'translate-x-0'"></span>
+                  </button>
+                </label>
+              </div>
+            </div>
+
+            <div class="px-5 py-4 grid lg:grid-cols-[260px_1fr] gap-5">
+              <!-- progress bars -->
+              <div class="space-y-2.5">
+                <div class="text-[11px] font-medium text-slate-500 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 mb-1">
+                  Tỉ lệ P:L:G —
+                  <span class="text-rose-600 font-semibold" x-text="macroRatio(day).p + '%'"></span> :
+                  <span class="text-amber-600 font-semibold" x-text="macroRatio(day).l + '%'"></span> :
+                  <span class="text-sky-600 font-semibold" x-text="macroRatio(day).g + '%'"></span>
+                </div>
+                <template x-for="row in metricRows(day)" :key="row.key">
+                  <div>
+                    <div class="flex items-baseline justify-between text-xs mb-1">
+                      <span class="font-medium text-slate-600" x-text="row.label"></span>
+                      <span class="tabular text-slate-500">
+                        <span class="font-semibold text-slate-800" x-text="fmt(row.value, row.key==='kcal' ? 0 : 1)"></span>
+                        <span x-show="row.mode !== 'info'">/ <span x-text="rowTargetDisplay(row)"></span></span>
+                        <span x-text="row.unit"></span>
+                      </span>
+                    </div>
+                    <div class="bar-track h-2 rounded-full overflow-hidden" x-show="row.mode !== 'info'">
+                      <div class="bar-fill h-full rounded-full" :class="barColorRow(row)" :style="'width:' + Math.min(100, barPctRow(row)) + '%'"></div>
+                    </div>
+                  </div>
+                </template>
+              </div>
+
+              <!-- meals -->
+              <div class="space-y-3">
+                <template x-for="meal in (day.mealKeys || MEALS)" :key="meal">
+                  <div class="rounded-xl border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-50 px-4 py-2 flex items-center justify-between border-b border-slate-200">
+                      <span class="text-sm font-bold text-slate-700" x-text="meal"></span>
+                      <span class="text-xs text-slate-400 tabular" x-text="fmt(mealKcal(day.meals[meal]),0) + ' Kcal'"></span>
+                    </div>
+                    <div class="divide-y divide-slate-100">
+                      <template x-for="item in day.meals[meal]" :key="item.uid">
+                        <div class="px-4 py-2.5">
+                          <div class="flex items-center gap-2.5">
+                            <span class="text-base shrink-0" x-text="GROUP_META[item.group].icon"></span>
+                            <div class="min-w-0 flex-1">
+                              <p class="text-sm font-medium text-slate-800 truncate">
+                                <span x-text="item.name"></span>
+                                <span x-show="ricePortionLabel(item)" class="text-[10px] font-normal text-brand-600" x-text="'— ' + ricePortionLabel(item)"></span>
+                              </p>
+                              <p class="text-[11px] text-slate-400 tabular">
+                                <span x-text="fmt(itemKcal(item),0) + ' Kcal · ' + fmt(contribution(item,'protein'),1) + 'g đạm'"></span>
+                                <span x-show="item.prep" class="italic" x-text="' · ' + item.prep"></span>
+                              </p>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                              <input type="number" min="5" step="5" x-model.number="item.weight"
+                                class="w-14 rounded-lg border border-slate-300 px-1.5 py-1 text-xs text-right tabular focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                              <span class="text-[11px] text-slate-400 mr-0.5">g</span>
+                              <button type="button" @click="toggleSwap(item.uid)" title="Gợi ý thực phẩm thay thế (±10%)"
+                                class="w-7 h-7 rounded-lg border border-slate-200 hover:bg-brand-50 hover:border-brand-200 flex items-center justify-center text-slate-500 hover:text-brand-600">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.1l4 4-4 4"/><path d="M3 12.6v-2a4 4 0 0 1 4-4h12.4M7 21.9l-4-4 4-4"/><path d="M21 11.4v2a4 4 0 0 1-4 4H4.6"/></svg>
+                              </button>
+                              <button type="button" @click="removeItem(day, meal, item.uid)" title="Xóa"
+                                class="w-7 h-7 rounded-lg border border-slate-200 hover:bg-red-50 hover:border-red-200 flex items-center justify-center text-slate-400 hover:text-red-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                              </button>
+                            </div>
+                          </div>
+                          <div x-show="swapOpenFor === item.uid" x-cloak class="mt-2 ml-8 flex flex-wrap gap-1.5">
+                            <template x-for="cand in getSwapCandidates(item)" :key="cand.group + cand.name">
+                              <button type="button" @click="applySwap(item, cand)"
+                                class="text-[11px] px-2 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-100 hover:bg-brand-100 transition-colors"
+                                x-text="cand.name + ' — ' + computeSwapWeight(item, cand) + 'g'"></button>
+                            </template>
+                            <span x-show="getSwapCandidates(item).length === 0" class="text-[11px] text-slate-400 italic">Không có lựa chọn thay thế trong nhóm này.</span>
+                          </div>
+                        </div>
+                      </template>
+                      <p x-show="day.meals[meal].length === 0" class="px-4 py-2.5 text-xs text-slate-400 italic">Không có thực phẩm.</p>
+                    </div>
+                    <div class="px-4 py-2.5 bg-white border-t border-slate-100"
+                      x-data="{ pickerOpen: false, pickerQuery: '' }" @click.outside="pickerOpen = false">
+                      <button type="button" @click="pickerOpen = !pickerOpen"
+                        class="text-xs font-medium px-3 py-1.5 rounded-lg border border-dashed border-slate-300 text-slate-500 hover:border-brand-400 hover:text-brand-600 hover:bg-brand-50 transition-colors flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                        Thêm món
+                      </button>
+                      <div x-show="pickerOpen" x-cloak class="mt-2 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                        <div class="p-2 border-b border-slate-100">
+                          <input type="text" x-model="pickerQuery" placeholder="Tìm tên thực phẩm…"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                        </div>
+                        <div class="max-h-56 overflow-y-auto divide-y divide-slate-50">
+                          <template x-for="f in searchFoods(pickerQuery)" :key="f.group + f.name">
+                            <button type="button" @click="addFoodItem(day, meal, f); pickerOpen = false"
+                              class="w-full text-left px-3 py-2 hover:bg-brand-50 flex items-center gap-2 text-sm">
+                              <span x-text="GROUP_META[f.group].icon"></span>
+                              <span class="flex-1 text-slate-700" x-text="f.name"></span>
+                              <span class="text-[11px] text-slate-400 tabular" x-text="f.kcal + ' kcal/100g'"></span>
+                            </button>
+                          </template>
+                          <p x-show="searchFoods(pickerQuery).length === 0" class="px-3 py-3 text-xs text-slate-400 italic text-center">Không tìm thấy thực phẩm phù hợp.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+
+    </div>
+  </main>
+</div>
+<!-- ============ DAY DETAIL DRAWER ============ -->
+<div x-show="selectedDayIndex !== null" x-cloak class="fixed inset-0 z-50 flex justify-end">
+  <div class="absolute inset-0 bg-slate-900/40" @click="closeDay()"
+    x-show="selectedDayIndex !== null" x-transition.opacity></div>
+
+  <div class="drawer-enter relative bg-white w-full max-w-2xl h-full overflow-y-auto shadow-2xl"
+    x-show="selectedDayIndex !== null"
+    x-transition:enter="drawer-enter" x-transition:enter-start="translate-x-full opacity-0" x-transition:enter-end="translate-x-0 opacity-100"
+    x-transition:leave="drawer-enter" x-transition:leave-start="translate-x-0 opacity-100" x-transition:leave-end="translate-x-full opacity-0">
+    <template x-if="selectedDay">
+    <div>
+    <!-- Drawer header -->
+    <div class="sticky top-0 z-10 bg-white border-b border-slate-200 px-5 sm:px-6 py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <h3 class="text-lg font-bold text-slate-900" x-text="selectedDay.label"></h3>
+        <span class="text-[11px] px-2 py-0.5 rounded-full font-medium"
+          :class="dayStatus(selectedDay).color === 'bg-red-500' ? 'bg-red-50 text-red-600' : (dayStatus(selectedDay).color === 'bg-amber-500' ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700')"
+          x-text="dayStatus(selectedDay).label"></span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" @click="regenerateDay(selectedDayIndex)" title="Tạo lại ngày này"
+          class="w-9 h-9 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center justify-center text-slate-500">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6M3 22v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L21 8M3 16l2.64 2.36A9 9 0 0 0 20.49 15"/></svg>
+        </button>
+        <button type="button" @click="closeDay()" title="Đóng"
+          class="w-9 h-9 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center justify-center text-slate-500">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="px-5 sm:px-6 py-5 space-y-6">
+
+      <!-- Approve toggle -->
+      <label class="flex items-center justify-between rounded-xl border px-4 py-3 cursor-pointer transition-colors"
+        :class="selectedDay.approved ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200'">
+        <span class="flex items-center gap-2 text-sm font-semibold" :class="selectedDay.approved ? 'text-emerald-700' : 'text-slate-600'">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span x-text="selectedDay.approved ? 'Ngày đã được duyệt' : 'Duyệt ngày này'"></span>
+        </span>
+        <button type="button" @click="toggleApprove(selectedDay)"
+          class="relative w-11 h-6 rounded-full transition-colors" :class="selectedDay.approved ? 'bg-emerald-500' : 'bg-slate-300'">
+          <span class="toggle-dot absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow" :class="selectedDay.approved ? 'translate-x-5' : 'translate-x-0'"></span>
+        </button>
+      </label>
+
+      <!-- Progress bars -->
+      <section>
+        <h4 class="text-xs font-bold uppercase tracking-wide text-slate-400 mb-3">Tổng kết dinh dưỡng trong ngày</h4>
+        <div class="text-[11px] font-medium text-slate-500 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 mb-2.5">
+          Tỉ lệ P:L:G —
+          <span class="text-rose-600 font-semibold" x-text="macroRatio(selectedDay).p + '%'"></span> :
+          <span class="text-amber-600 font-semibold" x-text="macroRatio(selectedDay).l + '%'"></span> :
+          <span class="text-sky-600 font-semibold" x-text="macroRatio(selectedDay).g + '%'"></span>
+        </div>
+        <div class="space-y-3">
+          <template x-for="row in metricRows(selectedDay)" :key="row.key">
+            <div>
+              <div class="flex items-baseline justify-between text-xs mb-1">
+                <span class="font-medium text-slate-600" x-text="row.label"></span>
+                <span class="tabular text-slate-500">
+                  <span class="font-semibold text-slate-800" x-text="fmt(row.value, row.key==='kcal' ? 0 : 1)"></span>
+                  <span x-show="row.mode !== 'info'">/ <span x-text="rowTargetDisplay(row)"></span></span>
+                  <span x-text="row.unit"></span>
+                </span>
+              </div>
+              <div class="bar-track h-2 rounded-full overflow-hidden" x-show="row.mode !== 'info'">
+                <div class="bar-fill h-full rounded-full" :class="barColorRow(row)" :style="'width:' + Math.min(100, barPctRow(row)) + '%'"></div>
+              </div>
+            </div>
+          </template>
+        </div>
+      </section>
+
+      <!-- Meals -->
+      <section class="space-y-4">
+        <template x-for="meal in (selectedDay.mealKeys || MEALS)" :key="meal">
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-50 px-4 py-2.5 flex items-center justify-between border-b border-slate-200">
+              <span class="text-sm font-bold text-slate-700" x-text="meal"></span>
+              <span class="text-xs text-slate-400 tabular" x-text="fmt(mealKcal(selectedDay.meals[meal]),0) + ' Kcal'"></span>
+            </div>
+            <div class="divide-y divide-slate-100">
+              <template x-for="item in selectedDay.meals[meal]" :key="item.uid">
+                <div class="px-4 py-3">
+                  <div class="flex items-center gap-3">
+                    <span class="text-lg shrink-0" x-text="GROUP_META[item.group].icon"></span>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-sm font-medium text-slate-800 truncate">
+                        <span x-text="item.name"></span>
+                        <span x-show="ricePortionLabel(item)" class="text-[10px] font-normal text-brand-600" x-text="'— ' + ricePortionLabel(item)"></span>
+                      </p>
+                      <p class="text-[11px] text-slate-400 tabular">
+                        <span x-text="fmt(itemKcal(item),0) + ' Kcal · ' + fmt(contribution(item,'protein'),1) + 'g đạm'"></span>
+                        <span x-show="item.prep" class="italic" x-text="' · ' + item.prep"></span>
+                      </p>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <input type="number" min="5" step="5" x-model.number="item.weight"
+                        class="w-16 rounded-lg border border-slate-300 px-2 py-1.5 text-sm text-right tabular focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                      <span class="text-xs text-slate-400 mr-1">g</span>
+                      <button type="button" @click="toggleSwap(item.uid)" title="Gợi ý thực phẩm thay thế (±10%)"
+                        class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-brand-50 hover:border-brand-200 flex items-center justify-center text-slate-500 hover:text-brand-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.1l4 4-4 4"/><path d="M3 12.6v-2a4 4 0 0 1 4-4h12.4M7 21.9l-4-4 4-4"/><path d="M21 11.4v2a4 4 0 0 1-4 4H4.6"/></svg>
+                      </button>
+                      <button type="button" @click="removeItem(selectedDay, meal, item.uid)" title="Xóa"
+                        class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-red-50 hover:border-red-200 flex items-center justify-center text-slate-400 hover:text-red-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Swap candidates -->
+                  <div x-show="swapOpenFor === item.uid" x-cloak class="mt-2.5 ml-9 flex flex-wrap gap-1.5">
+                    <template x-for="cand in getSwapCandidates(item)" :key="cand.group + cand.name">
+                      <button type="button" @click="applySwap(item, cand)"
+                        class="text-xs px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-100 hover:bg-brand-100 transition-colors"
+                        x-text="cand.name + ' — ' + computeSwapWeight(item, cand) + 'g'"></button>
+                    </template>
+                    <span x-show="getSwapCandidates(item).length === 0" class="text-xs text-slate-400 italic">Không có lựa chọn thay thế trong nhóm này.</span>
+                  </div>
+                </div>
+              </template>
+              <p x-show="selectedDay.meals[meal].length === 0" class="px-4 py-3 text-xs text-slate-400 italic">Không có thực phẩm.</p>
+            </div>
+            <!-- add item -->
+            <div class="px-4 py-2.5 bg-white border-t border-slate-100"
+              x-data="{ pickerOpen: false, pickerQuery: '' }" @click.outside="pickerOpen = false">
+              <button type="button" @click="pickerOpen = !pickerOpen"
+                class="text-xs font-medium px-3 py-1.5 rounded-lg border border-dashed border-slate-300 text-slate-500 hover:border-brand-400 hover:text-brand-600 hover:bg-brand-50 transition-colors flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                Thêm món
+              </button>
+              <div x-show="pickerOpen" x-cloak class="mt-2 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                <div class="p-2 border-b border-slate-100">
+                  <input type="text" x-model="pickerQuery" placeholder="Tìm tên thực phẩm…"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                </div>
+                <div class="max-h-56 overflow-y-auto divide-y divide-slate-50">
+                  <template x-for="f in searchFoods(pickerQuery)" :key="f.group + f.name">
+                    <button type="button" @click="addFoodItem(selectedDay, meal, f); pickerOpen = false"
+                      class="w-full text-left px-3 py-2 hover:bg-brand-50 flex items-center gap-2 text-sm">
+                      <span x-text="GROUP_META[f.group].icon"></span>
+                      <span class="flex-1 text-slate-700" x-text="f.name"></span>
+                      <span class="text-[11px] text-slate-400 tabular" x-text="f.kcal + ' kcal/100g'"></span>
+                    </button>
+                  </template>
+                  <p x-show="searchFoods(pickerQuery).length === 0" class="px-3 py-3 text-xs text-slate-400 italic text-center">Không tìm thấy thực phẩm phù hợp.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </template>
+      </section>
+
+
+    </div>
+    </div>
+    </template>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div x-show="toast" x-cloak x-transition
+  class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg">
+  <span x-text="toast"></span>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+</body>
+</html>
